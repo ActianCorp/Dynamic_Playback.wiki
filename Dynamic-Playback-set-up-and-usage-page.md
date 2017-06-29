@@ -77,7 +77,9 @@ The features of the current stable version are:
 
 ### How to install from a binary package
 There is no installation required. Just download the package and unzip it. 
-_Note: This may not be readily available and to be safe you are probably better off compiling on your own server, esp. if using an nux other than Linux, as we don’t have all the variations that customers will have. Esp. if you are running older hardware.._
+
+_Note: This may not be readily available and to be safe you are probably better off compiling on your own server, esp. if using an nux other than Linux, as we don’t have all the variations that customers will have. Esp. if you are running older hardware._
+
 The run time requirements are:
 Preprocessing
 1. Linux: Mono Framework 1.9 or higher
@@ -86,15 +88,19 @@ Preprocessing
 4. An Ingres installation set to 32/64 bit running, charset, date format, etc. also need to be set as per the query recording install.
 
 ### How to install from source
+
 ### Step 1: Get the code
 Download a source package [here](https://github.com/ActianCorp/Dynamic_Playback).
+
 ### Step 1a: Get the latest development code
 If you want, you can also get the latest development code from our Subversion repository (should always at least compile, contains the latest bugfixes):
 svn checkout [http://code.actian.com/apps/playback/main](http://code.actian.com/apps/playback/main)
+
 NOTE: To compile the development version, you will need GNU autoconf to create the configure script:
  cd Playback
  autoconf
 The source packages from Github already contain a configure script so this step is not necessary.
+
 ### Step 2: Compile and install
 If you want to compile the sources you need to have the following prerequisites:
 Preprocessing
@@ -122,8 +128,10 @@ To build on Windows:
 * Is supported and should build using Visual C# Express 2008 or higher
 
 ### Getting started
+
 ### Step 1: Getting session files from SC930
 See DBMS Server Query Tracing for information about how to capture playback trace files.
+
 ### Step 2: Preprocess
 Go to the directory that contains your session files and run the Preprocessor:
 Linux
@@ -137,6 +145,7 @@ Preprocessing can be used with the following command line switches:
 * --filterdb=123456789 This will parse only sessions from the database with the ID 123456789. All other sessions will be ignored. If you want to find out, what IDs your databases have, go to your iidbdb and issue this statement: select db_id, name from iidatabase
 * --dbid:123456789=myDatabase This is needed to put database names into the parsed session files. You can add as many --dbid switches as you need
 NOTE: Setting aliases for DBIDs is important if you want to play back against multiple databases. If you don't use this switch you will only be able to play back against one database!
+
 ### Step 3: Playing it back
 Change to the directory that contains the *.psf files. Run the command
 playback <options>
@@ -155,8 +164,9 @@ Here is a list of the command line options:
 * -m Mock mode. This is useful if you want to test the tool and have no session files yet. It will run two concurrent sessions issuing very simple catalog queries. It won't break anything.
 * -R Ignore repeated queries. Repeated queries are treated as ordinary non-repeated ones.
 * -f Turn statistics writing off. The file playbackrun.sh will not be created
+
 ### Tested Platforms
-Preprocessor
+### Preprocessor
 
 Preprocessor Version	Platform / OS	MONO/VS.Net 	Ingres Version	Status
 2.1.12			Linux		2.4		9.2		Success
@@ -172,7 +182,7 @@ Preprocessor Version	Platform / OS	MONO/VS.Net 	Ingres Version	Status
 2.4.6			RHEL 6				10.0		Success
 2.4.7			RHEL 6				10.2		Success
 
-Playback
+### Playback
 Playback	Ingres Version			  	Platform / OS		Compiler			Status
 Version
 2.1.12	2.6 (recording / playback) 9.2 (playback)	Tru64 / Solaris 10	Compact 2.29 / Sun Studio 5.29	Success
@@ -185,5 +195,4 @@ Version
 2.4.3	9.2						RHEL 5			gcc 4.1.2			Success
 2.4.3	9.3						RHEL 5			gcc 4.1.2			Success
 2.4.6	10.0						RHEL 6			gcc 4.1.2			Success
-2.4.8	10.2						RHEL 6			gcc 4.3.1			Success
-
+2.4.8	10.2						RHEL 6			gcc 4.4.7			Success
