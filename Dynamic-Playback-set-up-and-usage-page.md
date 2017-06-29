@@ -1,10 +1,7 @@
 # Welcome to the Dynamic_Playback wiki!
 # 
+##Developed by Actian Services
 
-
-Dynamic Playback set up and usage document
-
-Developed by Actian Services
 ### Contents
 * Welcome to the Playback project
 * Playback status
@@ -24,7 +21,7 @@ Developed by Actian Services
 ### Playback status
 Playback has been tested very thoroughly on Ingres 10.2, RHEL 6 just recently. We found an Ingres bug that has existed forever but only showed itself under the load we were able to place on it with our latest servers and a dataset with heavy throughput and contention between sessions.
 
-W### hat Playback does
+### What Playback does
 The tool is designed to record the workload of an Ingres system as it happens - in a live, production environment - and then allow that workload to be played back at a later time on another system, with the goal of being able to test your system with a good representation of what your real-world production workload looks like.
 It takes the output created by the DBMS Server Query Tracing (SC930) and plays it back into an Ingres Installation. It does that meeting the following criteria:
 	The playback can be simulated exactly as it happened in real or can be accelerated to be faster than real-time.
@@ -38,23 +35,24 @@ Note: Dynamic Playback is an OpenSource community product and as such is not sup
 You can also ask any questions in the Forum
 
 ### Download Binaries
-Download the latest binaries from Github.
+Download the latest binaries from [Github](https://github.com/ActianCorp/Dynamic_Playback). 
 
 If you need binaries for other platforms, please let me know.
 Status
 The following platforms have been tested:
-	Preprocessing
-	Linux: Mono 1.9 or higher
-	Windows: .NET Framework 2.0
-	Playback
-	Windows
-	Linux
-	Linux x86-64
-	HPUX
-	AIX
-	Solaris
+* 	Preprocessing
+* 	Linux: Mono 1.9 or higher
+* 	Windows: .NET Framework 2.0
+* 	Playback
+* 	Windows
+* 	Linux
+* 	Linux x86-64
+* 	HPUX
+* 	AIX
+* 	Solaris
 More Platforms might be looked at in later versions. The development language is C with Embedded SQL and Mono compatible C# for the Preprocessing.
-Features
+
+###Features
 The features of the current stable version are:
 	Parsing the output from SC930 and play it back using a multi threaded approach
 	Play back in real time and accelerated time
