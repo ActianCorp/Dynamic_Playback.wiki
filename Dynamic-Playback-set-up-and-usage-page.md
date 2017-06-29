@@ -1,6 +1,6 @@
 # Welcome to the Dynamic_Playback wiki!
 # 
-##Developed by Actian Services
+## Developed by Actian Services
 
 ### Contents
 * Welcome to the Playback project
@@ -52,25 +52,27 @@ The following platforms have been tested:
 * 	Solaris
 More Platforms might be looked at in later versions. The development language is C with Embedded SQL and Mono compatible C# for the Preprocessing.
 
-###Features
+### Features
 The features of the current stable version are:
-	Parsing the output from SC930 and play it back using a multi threaded approach
-	Play back in real time and accelerated time
-	Play back as fast as possible with no delays between the statements
-	Replicate standard SQL, DML and DDL
-	Replicating Repeated SQL
-	Replicating Cursor handling
-	Printing Ingres error output to the console
-	Print number of affected rows to the console
-	Capture Load Statistics
-	Synchronising all statements to ensure they run in the same order as they originally have. Feature is optional and needs to be switched on.
-Known Issues / gotchas
-	Cannot handle blobs without existing datahandler(s) linked in. If multiple datahandlers then may have to hack the SQL files to match. If no data or different data flowing through datahandler then cannot guarantee results.
-	Cannot handle copy.in / copy.out of files unless both the files and the directories paths exist as they would in production.
-	Cannot run 32bit Ingreslib.* with 64 bit env and vice versa.
-ToDo list (future versions)
-	Create a feature-complete Unit Test
-	Playback needs to simulate all the communication channels to the DBMS that were originally used (Local, Ingres/NET, DAS, ODBC...). This probably calls for multiple synced up executables in different programming languages.
+Parsing the output from SC930 and play it back using a multi threaded approach
+Play back in real time and accelerated time
+Play back as fast as possible with no delays between the statements
+Replicate standard SQL, DML and DDL
+Replicating Repeated SQL
+Replicating Cursor handling
+Printing Ingres error output to the console
+Print number of affected rows to the console
+Capture Load Statistics
+Synchronising all statements to ensure they run in the same order as they originally have. Feature is optional and needs to be switched on.
+
+### Known Issues / gotchas
+Cannot handle blobs without existing datahandler(s) linked in. If multiple datahandlers then may have to hack the SQL files to match. If no data or different data flowing through datahandler then cannot guarantee results.
+Cannot handle copy.in / copy.out of files unless both the files and the directories paths exist as they would in production.
+Cannot run 32bit Ingreslib.* with 64 bit env and vice versa.
+
+###ToDo list (future versions)
+Create a feature-complete Unit Test
+Playback needs to simulate all the communication channels to the DBMS that were originally used (Local, Ingres/NET, DAS, ODBC...). This probably calls for multiple synced up executables in different programming languages.
 	Use the Socket Communication feature for a Stats/Progress GUI for Playback?
 How to install from a binary package
 There is no installation required. Just download the package and unzip it. This may not be readily available and to be safe you are probably better off compiling on your own server, esp. if using an nux other than Linux, as we don’t have all the variations that customers will have. Esp. if you are running older hardware..
