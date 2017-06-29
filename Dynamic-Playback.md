@@ -5,40 +5,41 @@
 Dynamic Playback set up and usage document
 
 Developed by Actian Services
-Contents
-Welcome to the Playback project
-Playback status
-What Playback does
-Contact
-Download Binaries
-Status
-Features
-Known Issues / gotchas
-ToDo list (future versions)
-How to install from a binary package
-How to install from source
-Getting started
-Tested Platforms
+### Contents
+* Welcome to the Playback project
+* Playback status
+* What Playback does
+* Contact
+* Download Binaries
+* Status
+* Features
+* Known Issues / gotchas
+* ToDo list (future versions)
+* How to install from a binary package
+* How to install from source
+* Getting started
+* Tested Platforms
 
-
-
-Welcome to the Playback project
-Playback status
+### Welcome to the Playback project
+### Playback status
 Playback has been tested very thoroughly on Ingres 10.2, RHEL 6 just recently. We found an Ingres bug that has existed forever but only showed itself under the load we were able to place on it with our latest servers and a dataset with heavy throughput and contention between sessions.
-What Playback does
+
+W### hat Playback does
 The tool is designed to record the workload of an Ingres system as it happens - in a live, production environment - and then allow that workload to be played back at a later time on another system, with the goal of being able to test your system with a good representation of what your real-world production workload looks like.
 It takes the output created by the DBMS Server Query Tracing (SC930) and plays it back into an Ingres Installation. It does that meeting the following criteria:
 	The playback can be simulated exactly as it happened in real or can be accelerated to be faster than real-time.
 	The statements can be forced to play back in the same order as they were originally recorded.
 It is not guaranteed that the queries will achieve precisely the same results as they did in the original production run, because there may be subtle variations in record locking behaviour when playing back due to hardware or environmental differences. It is recommended not to force the exact order of playback.
 Note: Dynamic Playback is an OpenSource community product and as such is not supported as part of your Ingres subscription. If you need support for this product then Ingres can provide expert consultants to assist with the product. Please see the 'Contact' section for more information.
-Contact
+
+### Contact
 Questions about Playback? Drop us a mail: playback@actian.com
 Note: Dynamic Playback is an OpenSource community product and as such is not supported as part of your Ingres subscription. If you need support for this product then Ingres can provide expert consultants to assist with the product. Please contact me for more information.
 You can also ask any questions in the Forum
-Download Binaries
+
+### Download Binaries
 Download the latest binaries from Github.
-Get Playback...
+
 If you need binaries for other platforms, please let me know.
 Status
 The following platforms have been tested:
