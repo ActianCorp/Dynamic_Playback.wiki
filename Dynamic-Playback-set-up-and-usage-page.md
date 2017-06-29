@@ -70,7 +70,7 @@ Cannot handle blobs without existing datahandler(s) linked in. If multiple datah
 Cannot handle copy.in / copy.out of files unless both the files and the directories paths exist as they would in production.
 Cannot run 32bit Ingreslib.* with 64 bit env and vice versa.
 
-###ToDo list (future versions)
+### ToDo list (future versions)
 Create a feature-complete Unit Test
 Playback needs to simulate all the communication channels to the DBMS that were originally used (Local, Ingres/NET, DAS, ODBC...). This probably calls for multiple synced up executables in different programming languages.
 	Use the Socket Communication feature for a Stats/Progress GUI for Playback?
@@ -82,17 +82,18 @@ The run time requirements are
 	Windows: .NET Framework 2.0
 	Playback
 	An Ingres installation set to 32/64 bit running, charset, date format, etc. also need to be set as per the query recording install.
-How to install from source
-Step 1: Get the code
+
+### How to install from source
+### Step 1: Get the code
 Download a source package here.
-Step 1a: Get the latest development code
+### Step 1a: Get the latest development code
 If you want, you can also get the latest development code from our Subversion repository (should always at least compile, contains the latest bugfixes):
 svn checkout http://code.actian.com/apps/playback/main
 NOTE: To compile the development version, you will need GNU autoconf to create the configure script:
  cd Playback
  autoconf
 The source packages from Github already contain a configure script so this step is not necessary.
-Step 2: Compile and install
+### Step 2: Compile and install
 If you want to compile the sources you need to have the following prerequisites:
 	Preprocessing
 	Mono 2.0 or .NET Framework 2.0
@@ -117,10 +118,10 @@ To build on Windows:
 	Use the provided .sln file to build using Visual C++ Express 2008 or higher
 	Preprocessing
 	Is supported and should build using Visual C# Express 2008 or higher
-Getting started
-Step 1: Getting session files from SC930
+### Getting started
+### Step 1: Getting session files from SC930
 See DBMS Server Query Tracing for information about how to capture playback trace files.
-Step 2: Preprocess
+### Step 2: Preprocess
 Go to the directory that contains your session files and run the Preprocessor:
 	Linux
 mono Preprocess.exe
@@ -151,8 +152,9 @@ Note: The database and user name here are only used when the session file contai
 	-m Mock mode. This is useful if you want to test the tool and have no session files yet. It will run two concurrent sessions issuing very simple catalog queries. It won't break anything.
 	-R Ignore repeated queries. Repeated queries are treated as ordinary non-repeated ones.
 	-f Turn statistics writing off. The file playbackrun.sh will not be created
-Tested Platforms
+### Tested Platforms
 Preprocessor
+
 Preprocessor Version	Platform / OS	MONO/VS.Net Version	Status
 2.1.12	Linux?	2.4	Success
 2.1.10	Ubuntu	2.0.1	Success
@@ -166,6 +168,7 @@ Preprocessor Version	Platform / OS	MONO/VS.Net Version	Status
 2.4.3	RHEL 5	9.3	Success
 2.4.6	RHEL 6	10.0	Success
 2.4.7	RHEL 6	10.2	Success
+
 Playback
 Playback Version	Ingres Version	Platform / OS	Compiler	Status
 2.1.12	2.6 (recording / playback) 9.2 (playback)	Tru64 / Solaris 10	Compact 2.29 / Sun Studio 5.29	Success
