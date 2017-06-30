@@ -3,24 +3,24 @@ This document describes the DBMS Server Query Tracing facility which is implemen
 
 ### Contents
 1. Introduction
-2. How to Enable Query Tracing
-2.1 II_SC930_LOC
-2.2 SET TRACE RECORD
-2.3 Enabling Tracing Itself
-2.4 Disabling Tracing
-3. Output Files
-3.1 Sample Output
-4. Error Reporting and Other Considerations
-5. Security Implications
-6. How to Tell If SC930 is Available
-6.1 Quick Test 1: Try the Trace Point!
-6.2 Quick Test 2: SC1000
-6.3 Check Output Version
-6.4 SIR/BUG List
-7. Other SC930 Wiki Pages
-8. Old Documents
-[edit]
-Introduction
+2. How to Enable Query Tracing  
+2.1 II_SC930_LOC  
+2.2 SET TRACE RECORD  
+2.3 Enabling Tracing Itself  
+2.4 Disabling Tracing  
+3. Output Files  
+3.1 Sample Output  
+4. Error Reporting and Other Considerations  
+5. Security Implications  
+6. How to Tell If SC930 is Available  
+6.1 Quick Test 1: Try the Trace Point!  
+6.2 Quick Test 2: SC1000  
+6.3 Check Output Version  
+6.4 SIR/BUG List  
+7. Other SC930 Wiki Pages  
+8. Old Documents  
+
+### Introduction
 
 DBMS Query Tracing, or SC930 Query Tracing, is the ability to trace all queries processed by the DBMS regardless of the source. Typically in the past things like II_EMBED_SET=printqry have been used to trace individual programs. However this does not work with newer client technologies like JDBC, ODBC or .Net.
 In addition, SC930 Query Tracing was designed so that queries could be recorded in a format that could be 're-played'.
