@@ -64,11 +64,13 @@ The features of the current stable version are:
 * Print number of affected rows to the console
 * Capture Load Statistics
 * Synchronising all statements to ensure they run in the same order as they originally have. Feature is optional and needs to be switched on.
+* It will process Vector and VectorH statements in the same way.
 
 ### Known Issues / gotchas
 * Cannot handle blobs without existing datahandler(s) linked in. If multiple datahandlers then may have to hack the SQL files to match. If no data or different data flowing through datahandler then cannot guarantee results.
 * Cannot handle copy.in / copy.out of files unless both the files and the directories paths exist as they would in production.
 * Cannot run 32bit Ingreslib.* with 64 bit env and vice versa.
+* Cannot process external statements like copy.in or vwload.
 
 ### ToDo list (future versions)
 * Create a feature-complete Unit Test
