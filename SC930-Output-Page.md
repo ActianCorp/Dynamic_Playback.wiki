@@ -64,7 +64,7 @@ PARM and PARMEXEC record types give values relating to specific datatypes. In mo
         (INTERVAL) YY/MM/DD HH:MM:SS.nnn	(INTERVAL) 10/0/0 0:0:0.0
     ANSI Date	4	CCYY/MM/DD	2009/7/13
     Time With Timezone	7	SSS,NNN +/- TZOFF	50400,0 +/- -3600 (which is 13:00:00.0-1:00)
-where SSS is seconds since 00:00:00,NNN is nano-seconds and TZOFF is timezone offset in seconds	
+    where SSS is seconds since 00:00:00,NNN is nano-seconds and TZOFF is timezone offset in seconds	
     Time Without Timezone	6	as above (see note below about timezone offsets)	as above
     Time With Local Timezone	8	as above (see note below about timezone offsets)	as above
     Timestamp With Timezone	18	CCYY/MM/DD SSS NNN (TZOFF)	2009/11/10 50400 0 (-3600) (which 2009-11-10 13:00:00.0-1:00)
@@ -73,18 +73,18 @@ where SSS is seconds since 00:00:00,NNN is nano-seconds and TZOFF is timezone of
     Interval year to month	33	YY MM	123 4
     Interval day to second	34	DD SSS NNN	7 50400 0
     Byte	23	length:XX XX XX XX...	10:00 11 22 33 44 55 66 77 88 99 (i.e. 0x00112233445566778899)
-where XX are byte values in hex	
+    where XX are byte values in hex	
     Byte Varying	24	as above	as above
     nchar	26	xxxx xxxx xxxx ...	
-where xxxx is two bytes in hex.	
+    where xxxx is two bytes in hex.	
     nvarchar	27	as above	as above
     long varchar	22	(length1/length2):'<value as string>'	
-where length1 and length2 are the high-order, low-order parts of an overall length. NB this representation can be problematic depending on the content of the data.	
+    where length1 and length2 are the high-order, low-order parts of an overall length. NB this representation can be problematic depending on the content of the data.	
     long nvarchar	28	(length1/length2):XXXX XXXX XXXX	(0/32014):0048 0065 006c 006c 006f 0020...
-where length1 and length2 are the high-order, low-order parts of an overall length.	
+    where length1 and length2 are the high-order, low-order parts of an overall length.	
     long byte	25	(length1/length2):XX XX XX	(0/32014):00 48 00 65 00 6c 00 6c 00 6f 00 20...
     long nvarchar locator	29	locator id	12345678
-where locator id is a reference used by JDBC or OpenAPI programs to handle long datatypes. Locator ids are not usually meaningful by themselves.	
+    where locator id is a reference used by JDBC or OpenAPI programs to handle long datatypes. Locator ids are not usually meaningful by themselves.	
     long byte locator	35	as above	as above
     long varchar locator	36	as above	as above
     Spatial	56	"as long byte"	"as long byte"
