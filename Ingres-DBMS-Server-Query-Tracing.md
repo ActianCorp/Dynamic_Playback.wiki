@@ -97,75 +97,82 @@ enables query tracing for all databases apart from the one with id N. If N is no
 
 ### Disabling Tracing
 To disable SC930 tracing either issue
- SET TRACE POINT SC930 0
+
+    SET TRACE POINT SC930 0
+
 or
- SET NOTRACE POINT SC930
+
+    SET NOTRACE POINT SC930
+
 This immediately stops recording for that DBMS.
 
 ### Output Files
 
-As mentioned a file is created for each session. Filenames are of the format
+As mentioned a file is created for each session. Filenames are of the format  
+
 sess_<DBMS pid>_<session id>
-When a trace record needs to be written it checks whether the file exists and either creates or appends to the file as appropriate.
+
+When a trace record needs to be written it checks whether the file exists and either creates or appends to the file as appropriate.  
 A couple of important points to note about this:
-Since session ids may be re-used a single file may contain the tracing for many sessions that used the same id in turn. Each new session will have a SESSION BEGINS record so it's easy to identify but it's something to be aware of.
-If the trace directory is changed (with SET TRACE RECORD) then a session's trace could be 'split' between different files - the same name but in different directories.
+* Since session ids may be re-used a single file may contain the tracing for many sessions that used the same id in turn. Each new session will have a SESSION BEGINS record so it's easy to identify but it's something to be aware of.
+* If the trace directory is changed (with SET TRACE RECORD) then a session's trace could be 'split' between different files - the same name but in different directories.
 
 ### Sample Output
 See SC930_Output_Format for the full output specification and various examples. However here is a sample to illustrate the general style:
-SESSION BEGINS(10):1307712787/528745000:(DBID=1307556034)(ingres       )(           
-)(         )(SVRCL=INGRES   )(mydb    )(00000000:00000000)
-QRY:1307712787/529002000?select dbmsinfo('AUTOCOMMIT_STATE')
-TDESC:17:1:66:17
-COL:0:21:66:0
-EQY:1307712787/529239000:1:
-QRY:1307712787/529410000?select cap_value, cap_capability from iidbcapabilities
-TDESC:0:2:64:17
-COL:0:20:32:0
-COL:1:20:32:0
-EQY:1307712787/580699000:42:
-QRY:1307712787/580918000?select user_name, dba_name from iidbconstants
-TDESC:538976288:2:64:17
-COL:0:32:32:0
-COL:1:32:32:0
-EQY:1307712787/611126000:1:
-COMMIT:1307712787/611339000:
-EQY:1307712787/611399000:-1:
-QRY:1307712787/611522000?set AUTOCOMMIT on
-AUTOCOMMIT:1307712787/611576000:
-EQY:1307712787/611601000:-1:
-QRY:1307712787/611695000?select dbmsinfo('UNICODE_NORMALIZATION')
-TDESC:0:1:66:17
-COL:0:21:66:0
-EQY:1307712787/611886000:1:
-QRY:1307712787/617804000?set AUTOCOMMIT OFF
-AUTOCOMMIT:1307712787/617881000:
-EQY:1307712787/617912000:-1:
-QRY:1307712787/617915000?drop table test
-EQY:1307712787/617940000:-1:E_US0AC1
-QRY:1307712798/213087000? create table test (col1 integer)
-EQY:1307712798/326125000:-1:
-QRY:1307712814/814099000?insert into test values (1),(2),(3)
-EQY:1307712814/814809000:3:
-QRY:1307712841/255877000?set trace point sc930 2
-EQY:1307712841/255986000:-1:
-QRY:1307712846/616124000?select * from test
-QEP:
-QEP:QUERY PLAN 1,1, no timeout, of main query
-QEP:
-QEP:            Proj-rest
-QEP:            Heap
-QEP:            Pages 1 Tups 3
-QEP:            D1 C0
-QEP: /
-QEP:test
-QEP:Heap
-QEP:Pages 3 Tups 3
-TDESC:0:1:5:17
-COL:0:-30:5:0
-EQY:1307712846/616691000:3:
-COMMIT:1307712856/504136000:
-EQY:1307712856/504532000:-1:
+
+    SESSION BEGINS(10):1307712787/528745000:(DBID=1307556034)(ingres       )(           
+    )(         )(SVRCL=INGRES   )(mydb    )(00000000:00000000)
+    QRY:1307712787/529002000?select dbmsinfo('AUTOCOMMIT_STATE')
+    TDESC:17:1:66:17
+    COL:0:21:66:0
+    EQY:1307712787/529239000:1:
+    QRY:1307712787/529410000?select cap_value, cap_capability from iidbcapabilities
+    TDESC:0:2:64:17
+    COL:0:20:32:0
+    COL:1:20:32:0
+    EQY:1307712787/580699000:42:
+    QRY:1307712787/580918000?select user_name, dba_name from iidbconstants
+    TDESC:538976288:2:64:17
+    COL:0:32:32:0
+    COL:1:32:32:0
+    EQY:1307712787/611126000:1:
+    COMMIT:1307712787/611339000:
+    EQY:1307712787/611399000:-1:
+    QRY:1307712787/611522000?set AUTOCOMMIT on
+    AUTOCOMMIT:1307712787/611576000:
+    EQY:1307712787/611601000:-1:
+    QRY:1307712787/611695000?select dbmsinfo('UNICODE_NORMALIZATION')
+    TDESC:0:1:66:17
+    COL:0:21:66:0
+    EQY:1307712787/611886000:1:
+    QRY:1307712787/617804000?set AUTOCOMMIT OFF
+    AUTOCOMMIT:1307712787/617881000:
+    EQY:1307712787/617912000:-1:
+    QRY:1307712787/617915000?drop table test
+    EQY:1307712787/617940000:-1:E_US0AC1
+    QRY:1307712798/213087000? create table test (col1 integer)
+    EQY:1307712798/326125000:-1:
+    QRY:1307712814/814099000?insert into test values (1),(2),(3)
+    EQY:1307712814/814809000:3:
+    QRY:1307712841/255877000?set trace point sc930 2
+    EQY:1307712841/255986000:-1:
+    QRY:1307712846/616124000?select * from test
+    QEP:
+    QEP:QUERY PLAN 1,1, no timeout, of main query
+    QEP:
+    QEP:            Proj-rest
+    QEP:            Heap
+    QEP:            Pages 1 Tups 3
+    QEP:            D1 C0
+    QEP: /
+    QEP:test
+    QEP:Heap
+    QEP:Pages 3 Tups 3
+    TDESC:0:1:5:17
+    COL:0:-30:5:0
+    EQY:1307712846/616691000:3:
+    COMMIT:1307712856/504136000:
+    EQY:1307712856/504532000:-1:
 
 The general format is <record type>:<timestamp>:<record data> or <record type>:<record data>. The SESSION BEGINS record shows the session connecting. It gives us the output format version (10 in this case). It shows us which user (ingres) and database (mydb). It would show group and role information if those connection options were used. It also shows the server class (SVRCL=INGRES).
 
