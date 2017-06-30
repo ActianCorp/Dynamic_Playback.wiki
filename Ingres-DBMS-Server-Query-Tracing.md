@@ -26,7 +26,7 @@ DBMS Query Tracing, or SC930 Query Tracing, is the ability to trace all queries 
 
 In addition, SC930 Query Tracing was designed so that queries could be recorded in a format that could be 're-played'.
 
-_**As of Ingres 11.0 DBMS Query Tracing has become fully supported via the SET SERVER_TRACE and SESSION_TRACE SQL statements. See the Ingres 11.0 documentation for more details. The SC930 trace point still works but the SERVER_TRACE/SESSION_TRACE is preferred going forward.**_
+_As of Ingres 11.0 DBMS Query Tracing has become fully supported via the SET SERVER_TRACE and SESSION_TRACE SQL statements. See the Ingres 11.0 documentation for more details. The SC930 trace point still works but the SERVER_TRACE/SESSION_TRACE is preferred going forward._
 
 ### How to Enable Query Tracing
 
@@ -71,16 +71,16 @@ SET TRACE RECORD can be used to set or change the trace directory. Provided the 
 Take care not to confuse SET TRACE RECORD with SET TRACE OUTPUT which changes the DBMS log file.
 
 ### Enabling Tracing Itself
-Once the trace directory is set to enable tracing itself issue trace point SC930 with parameter 1, 2, 3, 4 or 5.
+Once the trace directory is set to enable tracing itself issue trace point SC930 with parameter 1, 2, 3, 4 or 5.  
  SET TRACE POINT SC930 1            
-enables query tracing. If tracing is enabled for a single database or all but a single database (see 4 & 5 below) then it will be enabled for all databases.
+enables query tracing. If tracing is enabled for a single database or all but a single database (see 4 & 5 below) then it will be enabled for all databases.  
  SET TRACE POINT SC930 2 [1|2|3|4]  
-enables query tracing (if not already) and also provides QEPs for each query. The optional second parameter sets the QEP style where 1= segmented and 2 = tree, 4 = concise and 3 = off. See SC930_Output_Format for examples of this. If tracing is enabled for a single database then this will not change the scope of the tracing it will just turn on QEP output.
+enables query tracing (if not already) and also provides QEPs for each query. The optional second parameter sets the QEP style where 1= segmented and 2 = tree, 4 = concise and 3 = off. See SC930_Output_Format for examples of this. If tracing is enabled for a single database then this will not change the scope of the tracing it will just turn on QEP output.  
  SET TRACE POINT SC930 3 N        
-enables query tracing (if not already) and sets the number of segments of blob values to output, where 0 is all. This value defaults to 16. As with 2 this does not change the scope of tracing if already on just the style of the output.
- SET TRACE POINT SC930 4 [N]
-enables query tracing for the database with id N only. The database id is shown in the output of infodb or can be queried from the iidbdb table iidatabase. If N is not given then the current database (the one attached to when issuing the trace point) is the one for which tracing is enabled. If N=0 and tracing is on it will revert to all databases.
- SET TRACE POINT SC930 5 [N]
+enables query tracing (if not already) and sets the number of segments of blob values to output, where 0 is all. This value defaults to 16. As with 2 this does not change the scope of tracing if already on just the style of the output.  
+ SET TRACE POINT SC930 4 [N]  
+enables query tracing for the database with id N only. The database id is shown in the output of infodb or can be queried from the iidbdb table iidatabase. If N is not given then the current database (the one attached to when issuing the trace point) is the one for which tracing is enabled. If N=0 and tracing is on it will revert to all databases.  
+ SET TRACE POINT SC930 5 [N]  
 enables query tracing for all databases apart from the one with id N. If N is not given then the current database is the one for which tracing is excluded. If N=0 and tracing is on it will revert to all databases.
 
 
