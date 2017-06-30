@@ -59,9 +59,9 @@ PARM and PARMEXEC record types give values relating to specific datatypes. In mo
     C	32	as above	as above
     Text	37	as above	as above
     Ingres Date	3	Ingredate can hold different types of value - absolute dates, absolute date with time and intervals.	
-(DATETIME) CCYY/MM/DD HH:MM:SS.nnn (<GMT offset in secs>)	(DATETIME) 2009/7/13 8:27:49.0 (-7200)
-(DATE) CCYY/MM/DD 0:0:0.0 (<GMT offset in secs>)	(DATE) 2009/7/13 0:0:0.0 (3600)
-(INTERVAL) YY/MM/DD HH:MM:SS.nnn	(INTERVAL) 10/0/0 0:0:0.0
+        (DATETIME) CCYY/MM/DD HH:MM:SS.nnn (<GMT offset in secs>)	(DATETIME) 2009/7/13 8:27:49.0 (-7200)
+        (DATE) CCYY/MM/DD 0:0:0.0 (<GMT offset in secs>)	(DATE) 2009/7/13 0:0:0.0 (3600)
+        (INTERVAL) YY/MM/DD HH:MM:SS.nnn	(INTERVAL) 10/0/0 0:0:0.0
     ANSI Date	4	CCYY/MM/DD	2009/7/13
     Time With Timezone	7	SSS,NNN +/- TZOFF	50400,0 +/- -3600 (which is 13:00:00.0-1:00)
 where SSS is seconds since 00:00:00,NNN is nano-seconds and TZOFF is timezone offset in seconds	
