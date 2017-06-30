@@ -168,31 +168,31 @@ Here is a list of the command line options:
 ### Tested Platforms
 ### Preprocessor
 
-Preprocessor Version	Platform / OS	MONO/VS.Net 	Ingres Version	Status
-2.1.12			Linux		2.4		9.2		Success
-2.1.10			Ubuntu		2.0.1		9.2		Success
-2.3.2			Solaris 10	2.8		9.2		Success
-2.3.2			RHEL 4		2.3		9.2		Issues
-2.3.2			Windows	2003 	.net 2.0	9.2		Success
-2.3.2			RHEL 5				2.6		Success
-2.4.0			RHEL 5				2.6		Success
-2.4.2			RHEL 5				9.2		Success
-2.4.3			RHEL 5				9.2		Success
-2.4.3			RHEL 5				9.3		Success
-2.4.6			RHEL 6				10.0		Success
-2.4.7			RHEL 6				10.2		Success
+Preprocessor Version	Platform / OS	MONO/VS.Net 	Ingres Version	Status  
+2.1.12			Linux		2.4		9.2		Success  
+2.1.10			Ubuntu		2.0.1		9.2		Success  
+2.3.2			Solaris 10	2.8		9.2		Success  
+2.3.2			RHEL 4		2.3		9.2		Issues  
+2.3.2			Windows	2003 	.net 2.0	9.2		Success  
+2.3.2			RHEL 5				2.6		Success  
+2.4.0			RHEL 5				2.6		Success  
+2.4.2			RHEL 5				9.2		Success  
+2.4.3			RHEL 5				9.2		Success  
+2.4.3			RHEL 5				9.3		Success  
+2.4.6			RHEL 6				10.0		Success  
+2.4.7			RHEL 6				10.2		Success  
 
 ### Playback
-Playback	Ingres Version			  	Platform / OS		Compiler			Status
-Version
-2.1.12	2.6 (recording / playback) 9.2 (playback)	Tru64 / Solaris 10	Compact 2.29 / Sun Studio 5.29	Success
-2.1.10	2.6/0604 (recording / playback) 9.2 (playback)	HP/UX 11.11/11.23	gcc 4.1.1			Success
-2.3.2	2.6/0305 (recording) 		9.2 (playback)	Solaris 10		gcc 3.4.6			Issues
-2.3.2	2.6 and 9.2					Tru64 5.1B and RHEL 4	gcc 4.1.2			Issues
-2.3.2	2.6 and 9.2					AIX i64.hpu r64.lnx	??				Success
-2.4.0	9.2						RHEL 4			gcc 4.1.2			Success
-2.4.2	9.2						RHEL 5			gcc 4.1.2			Success
-2.4.3	9.2						RHEL 5			gcc 4.1.2			Success
-2.4.3	9.3						RHEL 5			gcc 4.1.2			Success
-2.4.6	10.0						RHEL 6			gcc 4.1.2			Success
-2.4.8	10.2						RHEL 6			gcc 4.4.7			Success
+Playback	Ingres Version			  	Platform / OS		Compiler			Status  
+Version  
+2.1.12	2.6 (recording / playback) 9.2 (playback)	Tru64 / Solaris 10	Compact 2.29 / Sun Studio 5.29	Success  
+2.1.10	2.6/0604 (recording / playback) 9.2 (playback)	HP/UX 11.11/11.23	gcc 4.1.1			Success  
+2.3.2	2.6/0305 (recording) 		9.2 (playback)	Solaris 10		gcc 3.4.6			Issues  
+2.3.2	2.6 and 9.2					Tru64 5.1B and RHEL 4	gcc 4.1.2			Issues  
+2.3.2	2.6 and 9.2					AIX i64.hpu r64.lnx	??				Success  
+2.4.0	9.2						RHEL 4			gcc 4.1.2			Success  
+2.4.2	9.2						RHEL 5			gcc 4.1.2			Success  
+2.4.3	9.2						RHEL 5			gcc 4.1.2			Success  
+2.4.3	9.3						RHEL 5			gcc 4.1.2			Success  
+2.4.6	10.0						RHEL 6			gcc 4.1.2			Success  
+2.4.8	10.2						RHEL 6			gcc 4.4.7			Success  
