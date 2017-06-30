@@ -1,126 +1,130 @@
 # SC930 Output Format
 Current Version is 20
 This document describes the output format for SC930 DBMS query tracing. SC930 output has a version number which is changed whenever the output format is changed. The version number is the number in brackets on the SESSION BEGINS record.
-Contents [hide]
-1 General Record Format
-2 Datatype Values
-2.1 Note about timezone offsets
-3 SC930 Record Types
-4 Changes By Version
-4.1 Version 1
-4.2 Version 2
-4.3 Version 3
-4.4 Version 4
-4.5 Version 5
-4.6 Version 6
-4.7 Version 7
-4.8 Version 8
-4.9 Version 9
-4.10 Version 10
-4.11 Version 11
-4.12 Version 12
-4.13 Version 13
-4.14 Version 14
-4.15 Version 15
-4.16 Version 16
-4.17 Version 17
-4.18 Version 18
-4.19 Version 19
-4.20 Version 20
-[edit]
-General Record Format
+
+##Contents  
+1 General Record Format  
+2 Datatype Values  
+2.1 Note about timezone offsets  
+3 SC930 Record Types  
+4 Changes By Version  
+4.1 Version 1  
+4.2 Version 2  
+4.3 Version 3  
+4.4 Version 4  
+4.5 Version 5  
+4.6 Version 6  
+4.7 Version 7  
+4.8 Version 8  
+4.9 Version 9  
+4.10 Version 10  
+4.11 Version 11  
+4.12 Version 12  
+4.13 Version 13  
+4.14 Version 14  
+4.15 Version 15  
+4.16 Version 16  
+4.17 Version 17  
+4.18 Version 18  
+4.19 Version 19  
+4.20 Version 20  
+
+## General Record Format
 
 SC930 output files contain a series of records, one per line. Some record types include a timestamp, some do not.
 The general format is either:
-   {record type}:{timestamp 1}/{timestamp 2}:{record type specific information}
+
+     {record type}:{timestamp 1}/{timestamp 2}:{record type specific information}
+
 where:
 timestamp 1 is seconds since 1-Jan-1970 00:00:00
 timestamp 2 is nanoseconds
 or
-   {record type}:{record type specific information}
+
+     {record type}:{record type specific information}
    
-[edit]
-Datatype Values
+
+## Datatype Values
 
 PARM and PARMEXEC record types give values relating to specific datatypes. In most cases the representation is straightforward. Here are the formats listed with examples. The datatype ids given can be positive or negative. When negative the datatype will allow NULLs, when positive they will not. e.g. -3 is the equivalent of INGRESDATE WITH NULL
-Datatype	Id	Format	Example
-Integer	30	nnn	123
-Float	31	ffff.fff	123456789.123456789
-Boolean	38	TRUE/FALSE	TRUE
-MONEY	5	nnn.nn	1001.99
-Decimal	10	nnnn.nnn	101.101
-Char	20	'<string value>'	'Some text'
-Varchar	21	as above	as above
-C	32	as above	as above
-Text	37	as above	as above
-Ingres Date	3	Ingredate can hold different types of value - absolute dates, absolute date with time and intervals.	
+    Datatype	Id	Format	Example
+    Integer	30	nnn	123
+    Float	31	ffff.fff	123456789.123456789
+    Boolean	38	TRUE/FALSE	TRUE
+    MONEY	5	nnn.nn	1001.99
+    Decimal	10	nnnn.nnn	101.101
+    Char	20	'<string value>'	'Some text'
+    Varchar	21	as above	as above
+    C	32	as above	as above
+    Text	37	as above	as above
+    Ingres Date	3	Ingredate can hold different types of value - absolute dates, absolute date with time and intervals.	
 (DATETIME) CCYY/MM/DD HH:MM:SS.nnn (<GMT offset in secs>)	(DATETIME) 2009/7/13 8:27:49.0 (-7200)
 (DATE) CCYY/MM/DD 0:0:0.0 (<GMT offset in secs>)	(DATE) 2009/7/13 0:0:0.0 (3600)
 (INTERVAL) YY/MM/DD HH:MM:SS.nnn	(INTERVAL) 10/0/0 0:0:0.0
-ANSI Date	4	CCYY/MM/DD	2009/7/13
-Time With Timezone	7	SSS,NNN +/- TZOFF	50400,0 +/- -3600 (which is 13:00:00.0-1:00)
+    ANSI Date	4	CCYY/MM/DD	2009/7/13
+    Time With Timezone	7	SSS,NNN +/- TZOFF	50400,0 +/- -3600 (which is 13:00:00.0-1:00)
 where SSS is seconds since 00:00:00,NNN is nano-seconds and TZOFF is timezone offset in seconds	
-Time Without Timezone	6	as above (see note below about timezone offsets)	as above
-Time With Local Timezone	8	as above (see note below about timezone offsets)	as above
-Timestamp With Timezone	18	CCYY/MM/DD SSS NNN (TZOFF)	2009/11/10 50400 0 (-3600) (which 2009-11-10 13:00:00.0-1:00)
-Timestamp Without Timezone	9	as above (see note below about timezone offsets)	as above
-Timestamp With Local Timezone	19	as above (see note below about timezone offsets)	as above
-Interval year to month	33	YY MM	123 4
-Interval day to second	34	DD SSS NNN	7 50400 0
-Byte	23	length:XX XX XX XX...	10:00 11 22 33 44 55 66 77 88 99 (i.e. 0x00112233445566778899)
+    Time Without Timezone	6	as above (see note below about timezone offsets)	as above
+    Time With Local Timezone	8	as above (see note below about timezone offsets)	as above
+    Timestamp With Timezone	18	CCYY/MM/DD SSS NNN (TZOFF)	2009/11/10 50400 0 (-3600) (which 2009-11-10 13:00:00.0-1:00)
+    Timestamp Without Timezone	9	as above (see note below about timezone offsets)	as above
+    Timestamp With Local Timezone	19	as above (see note below about timezone offsets)	as above
+    Interval year to month	33	YY MM	123 4
+    Interval day to second	34	DD SSS NNN	7 50400 0
+    Byte	23	length:XX XX XX XX...	10:00 11 22 33 44 55 66 77 88 99 (i.e. 0x00112233445566778899)
 where XX are byte values in hex	
-Byte Varying	24	as above	as above
-nchar	26	xxxx xxxx xxxx ...	
+    Byte Varying	24	as above	as above
+    nchar	26	xxxx xxxx xxxx ...	
 where xxxx is two bytes in hex.	
-nvarchar	27	as above	as above
-long varchar	22	(length1/length2):'<value as string>'	
+    nvarchar	27	as above	as above
+    long varchar	22	(length1/length2):'<value as string>'	
 where length1 and length2 are the high-order, low-order parts of an overall length. NB this representation can be problematic depending on the content of the data.	
-long nvarchar	28	(length1/length2):XXXX XXXX XXXX	(0/32014):0048 0065 006c 006c 006f 0020...
+    long nvarchar	28	(length1/length2):XXXX XXXX XXXX	(0/32014):0048 0065 006c 006c 006f 0020...
 where length1 and length2 are the high-order, low-order parts of an overall length.	
-long byte	25	(length1/length2):XX XX XX	(0/32014):00 48 00 65 00 6c 00 6c 00 6f 00 20...
-long nvarchar locator	29	locator id	12345678
+    long byte	25	(length1/length2):XX XX XX	(0/32014):00 48 00 65 00 6c 00 6c 00 6f 00 20...
+    long nvarchar locator	29	locator id	12345678
 where locator id is a reference used by JDBC or OpenAPI programs to handle long datatypes. Locator ids are not usually meaningful by themselves.	
-long byte locator	35	as above	as above
-long varchar locator	36	as above	as above
-Spatial	56	"as long byte"	"as long byte"
-Point	57	"as above"	"as above"
-MultiPoint	58	"as above"	"as above"
-Linestring	59	"as above"	"as above"
-MultiLinestring	61	"as above"	"as above"
-Polygon	62	"as above"	"as above"
-MultiPolygon	63	"as above"	"as above"
-GeometryCollection	65	"as above"	"as above"
-Curve	68	"as above"	"as above"
-Surface	69	"as above"	"as above"
-Polyhedral Surface	70	"as above"	"as above"
-Geometry (with Z co-ord)	71	"as above"	"as above"
-Point (with Z co-ord)	72	"as above"	"as above"
-Linestring (with Z co-ord)	73	"as above"	"as above"
-Polygon (with Z co-ord)	74	"as above"	"as above"
-MultiPoint (with Z co-ord)	75	"as above"	"as above"
-MultiLinestring (with Z co-ord)	76	"as above"	"as above"
-MultiPolygon (with Z co-ord)	77	"as above"	"as above"
-GeometryCollection (with Z co-ord)	78	"as above"	"as above"
-Curve (with Z co-ord)	79	"as above"	"as above"
-Surface (with Z co-ord)	80	"as above"	"as above"
-Polyhedral Surface (with Z co-ord)	81	"as above"	"as above"
-Geometry (with measure)	82	"as above"	"as above"
-Point (with measure)	83	"as above"	"as above"
-Linestring (with measure)	84	"as above"	"as above"
-Polygon (with measure)	85	"as above"	"as above"
-MultiPoint (with measure)	86	"as above"	"as above"
-MultiLinestring (with measure)	87	"as above"	"as above"
-MultiPolygon (with measure)	88	"as above"	"as above"
-GeometryCollection (with measure)	89	"as above"	"as above"
-Curve (with measure)	90	"as above"	"as above"
-Surface (with measure)	91	"as above"	"as above"
-Polyhedral Surface (with measure)	92	"as above"	"as above"
-Geometry (with Z co-ord & measure)	93	"as above"	"as above"
-Point (with Z co-ord & measure)	94	"as above"	"as above"
-Linestring (with Z co-ord & measure)	95	"as above"	"as above"
-unknown		"< unknown type: don't know how to interpret data >"	output when the datatype id not recognised
-[edit]
-Note about timezone offsets
+    long byte locator	35	as above	as above
+    long varchar locator	36	as above	as above
+    Spatial	56	"as long byte"	"as long byte"
+    Point	57	"as above"	"as above"
+    MultiPoint	58	"as above"	"as above"
+    Linestring	59	"as above"	"as above"
+    MultiLinestring	61	"as above"	"as above"
+    Polygon	62	"as above"	"as above"
+    MultiPolygon	63	"as above"	"as above"
+    GeometryCollection	65	"as above"	"as above"
+    Curve	68	"as above"	"as above"
+    Surface	69	"as above"	"as above"
+    Polyhedral Surface	70	"as above"	"as above"
+    Geometry (with Z co-ord)	71	"as above"	"as above"
+    Point (with Z co-ord)	72	"as above"	"as above"
+    Linestring (with Z co-ord)	73	"as above"	"as above"
+    Polygon (with Z co-ord)	74	"as above"	"as above"
+    MultiPoint (with Z co-ord)	75	"as above"	"as above"
+    MultiLinestring (with Z co-ord)	76	"as above"	"as above"
+    MultiPolygon (with Z co-ord)	77	"as above"	"as above"
+    GeometryCollection (with Z co-ord)	78	"as above"	"as above"
+    Curve (with Z co-ord)	79	"as above"	"as above"
+    Surface (with Z co-ord)	80	"as above"	"as above"
+    Polyhedral Surface (with Z co-ord)	81	"as above"	"as above"
+    Geometry (with measure)	82	"as above"	"as above"
+    Point (with measure)	83	"as above"	"as above"
+    Linestring (with measure)	84	"as above"	"as above"
+    Polygon (with measure)	85	"as above"	"as above"
+    MultiPoint (with measure)	86	"as above"	"as above"
+    MultiLinestring (with measure)	87	"as above"	"as above"
+    MultiPolygon (with measure)	88	"as above"	"as above"
+    GeometryCollection (with measure)	89	"as above"	"as above"
+    Curve (with measure)	90	"as above"	"as above"
+    Surface (with measure)	91	"as above"	"as above"
+    Polyhedral Surface (with measure)	92	"as above"	"as above"
+    Geometry (with Z co-ord & measure)	93	"as above"	"as above"
+    Point (with Z co-ord & measure)	94	"as above"	"as above"
+    Linestring (with Z co-ord & measure)	95	"as above"	"as above"
+    unknown		"< unknown type: don't know how to interpret data >"	output when the datatype id not recognised
+
+## Note about timezone offsets
 In the case of TIME WITH TIMEZONE (id 7) and TIMESTAMP WITH TIME ZONE (18) the TZOFF value in brackets is part of the data value itself e.g. 13:00:00.0-1:00 has an offset value of (-3600) regardless of the settings of the client.
 In the case of TIME WITHOUT TIME ZONE (id 6), TIME WITH LOCAL TIME ZONE (8), TIMESTAMP WITHOUT TIME ZONE (9) and TIMESTAMP WITH LOCAL TIME ZONE (19) the offset represents the offset from the client's timezone and GMT. So for example a TIME WITHOUT TIME ZONE inserted from a client where II_TIMEZONE_NAME=GMT8 would have an offset of (28800). Strictly speaking this is not part of the data value itself but it will be used when the value needs to be converted to a datatype which does have a timezone. Remember that these values are the parameter values as received but they are not necessarily the target types, so one could easily have a cursor insert for example where the PARM value is a TIMESTAMP WITHOUT TIME ZONE but the target column in the database table is an INGRESDATE. As such the value would be converted and stored as GMT. To do so it would treat the original value as being in the timezone of the client and apply the relevant offset when doing the conversion.
 Such a scenario is quite likely since the default behaviour of the Ingres ODBC driver is to send all date values as TIMESTAMP WITHOUT TIME ZONE.
