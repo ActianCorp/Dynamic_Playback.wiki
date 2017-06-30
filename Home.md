@@ -1,5 +1,9 @@
 # Welcome to the Dynamic_Playback wiki!
 
-For information on set up and usage goto:
-<https://github.com/ActianCorp/Dynamic_Playback/wiki/Dynamic-Playback-set-up-and-usage-page>
+### Dynamic Playback is a key part of the Query Recording and Playback (QRP) toolset.
+### It allows entries recorded on one database to be played back on another, this creating an effective testing tool, especially when trying to replicate the sort of load you might experience on you production system.
+
+### We have some documentation to help you start using the tool below.
+For information on set up and usage of Dynamic Playback goto:
+* <https://github.com/ActianCorp/Dynamic_Playback/wiki/Dynamic-Playback-set-up-and-usage-page>
 
