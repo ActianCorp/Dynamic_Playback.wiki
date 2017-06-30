@@ -47,6 +47,7 @@ or
 ## Datatype Values
 
 PARM and PARMEXEC record types give values relating to specific datatypes. In most cases the representation is straightforward. Here are the formats listed with examples. The datatype ids given can be positive or negative. When negative the datatype will allow NULLs, when positive they will not. e.g. -3 is the equivalent of INGRESDATE WITH NULL
+
     Datatype	Id	Format	Example
     Integer	30	nnn	123
     Float	31	ffff.fff	123456789.123456789
