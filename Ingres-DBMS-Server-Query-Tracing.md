@@ -2,7 +2,7 @@
 This document describes the DBMS Server Query Tracing facility which is implemented by the SC930 trace point.
 
 ### Contents
-1. Introduction
+1. Introduction  
 2. How to Enable Query Tracing  
 2.1 II_SC930_LOC  
 2.2 SET TRACE RECORD  
@@ -23,22 +23,24 @@ This document describes the DBMS Server Query Tracing facility which is implemen
 ### Introduction
 
 DBMS Query Tracing, or SC930 Query Tracing, is the ability to trace all queries processed by the DBMS regardless of the source. Typically in the past things like II_EMBED_SET=printqry have been used to trace individual programs. However this does not work with newer client technologies like JDBC, ODBC or .Net.
+
 In addition, SC930 Query Tracing was designed so that queries could be recorded in a format that could be 're-played'.
-As of Ingres 11.0 DBMS Query Tracing has become fully supported via the SET SERVER_TRACE and SESSION_TRACE SQL statements. See the Ingres 11.0 documentation for more details. The SC930 trace point still works but the SERVER_TRACE/SESSION_TRACE is preferred going forward.
-[edit]
-How to Enable Query Tracing
+
+_**As of Ingres 11.0 DBMS Query Tracing has become fully supported via the SET SERVER_TRACE and SESSION_TRACE SQL statements. See the Ingres 11.0 documentation for more details. The SC930 trace point still works but the SERVER_TRACE/SESSION_TRACE is preferred going forward.**_
+
+### How to Enable Query Tracing
 
 Query Tracing is enabled by use of a trace point, SC930. This means that it can be enabled by anyone with the set trace point privilege. It also means that it can be enabled on a per-dbms basis.
 SC930 creates output files for each connected session. So in order to enable tracing we must first set a directory where these files will be written. This is done in one of two ways either by setting the environment variable II_SC930_LOC or by using the SQL command "SET TRACE RECORD".
 In earlier versions of this feature the trace directory defaulted to /tmp. This is no longer the case since the fix for bug 124531 (see below)
-[edit]
-II_SC930_LOC
+
+### II_SC930_LOC
 II_SC930_LOC can be set either as a local environment variable or by ingsetenv. It takes effect the next time a DBMS server is started.
  ingsetenv II_SC930_LOC /tmp
  ingstop
  ingstart
-[edit]
-SET TRACE RECORD
+
+### SET TRACE RECORD
 SET TRACE RECORD can be used to set or change the trace directory. Provided the directory given exists and is writeable it will be changed immediately. If not it will remain unset or at the previous value.
  sql mydb
  INGRES TERMINAL MONITOR Copyright 2011 Ingres Corporation
@@ -67,8 +69,8 @@ SET TRACE RECORD can be used to set or change the trace directory. Provided the 
  continue
  *
 Take care not to confuse SET TRACE RECORD with SET TRACE OUTPUT which changes the DBMS log file.
-[edit]
-Enabling Tracing Itself
+
+### Enabling Tracing Itself
 Once the trace directory is set to enable tracing itself issue trace point SC930 with parameter 1, 2, 3, 4 or 5.
  SET TRACE POINT SC930 1            
 enables query tracing. If tracing is enabled for a single database or all but a single database (see 4 & 5 below) then it will be enabled for all databases.
@@ -80,15 +82,16 @@ enables query tracing (if not already) and sets the number of segments of blob v
 enables query tracing for the database with id N only. The database id is shown in the output of infodb or can be queried from the iidbdb table iidatabase. If N is not given then the current database (the one attached to when issuing the trace point) is the one for which tracing is enabled. If N=0 and tracing is on it will revert to all databases.
  SET TRACE POINT SC930 5 [N]
 enables query tracing for all databases apart from the one with id N. If N is not given then the current database is the one for which tracing is excluded. If N=0 and tracing is on it will revert to all databases.
-[edit]
-Disabling Tracing
+
+
+### Disabling Tracing
 To disable SC930 tracing either issue
  SET TRACE POINT SC930 0
 or
  SET NOTRACE POINT SC930
 This immediately stops recording for that DBMS.
-[edit]
-Output Files
+
+### Output Files
 
 As mentioned a file is created for each session. Filenames are of the format
 sess_<DBMS pid>_<session id>
@@ -96,8 +99,8 @@ When a trace record needs to be written it checks whether the file exists and ei
 A couple of important points to note about this:
 Since session ids may be re-used a single file may contain the tracing for many sessions that used the same id in turn. Each new session will have a SESSION BEGINS record so it's easy to identify but it's something to be aware of.
 If the trace directory is changed (with SET TRACE RECORD) then a session's trace could be 'split' between different files - the same name but in different directories.
-[edit]
-Sample Output
+
+### Sample Output
 See SC930_Output_Format for the full output specification and various examples. However here is a sample to illustrate the general style:
 SESSION BEGINS(10):1307712787/528745000:(DBID=1307556034)(ingres       )(           
 )(         )(SVRCL=INGRES   )(mydb    )(00000000:00000000)
@@ -152,38 +155,41 @@ COL:0:-30:5:0
 EQY:1307712846/616691000:3:
 COMMIT:1307712856/504136000:
 EQY:1307712856/504532000:-1:
+
 The general format is <record type>:<timestamp>:<record data> or <record type>:<record data>. The SESSION BEGINS record shows the session connecting. It gives us the output format version (10 in this case). It shows us which user (ingres) and database (mydb). It would show group and role information if those connection options were used. It also shows the server class (SVRCL=INGRES).
+
 You can see the queries being issued, the QRY records. You can also see when control was passed back to the front-end with the EQY records. These give a timestamp, the number of rows affected by the query and the last error (if any) associated with that session. So we can see for example the "drop table test" failed with E_US0AC1 - which is table does not exist. We can also see that a select * from test later on returned 3 rows. We can also work out how long queries took to execute by looking at the timestamps of QRY and EQY records.
 Note that there are several queries which were executed "under the covers" by terminal monitor as part of the connection e.g. select dbmsinfo('UNICODE_NORMALIZATION'). Since SC930 shows all queries we see these too.
 You can see the QEP tracing (SC930 2) is switched on and you can see a query producing a QEP. Note if there were REPEATED queries we would only see the QEP the first time it is executed.
-[edit]
-Error Reporting and Other Considerations
+
+### Error Reporting and Other Considerations
 
 When it comes to errors in SC930 itself a fairly light approach has been taken. SC930 was designed to be as low overhead as possible and we certainly don't want a problem with it to affect the normal running of the DBMS or user queries.
 If there is a problem opening the output file then we do not write the trace record. This means for example if the disk the trace directory is on fills up, or permissions are changed, then the file will stop being written to. However tracing is not disabled so if the problem is resolved it will then continue to write the output files.
 A limited amount of information is written to the DBMS log - when the tracing is switched on or off, when the trace directory is set or changed and if an attempt to convert a data value to an output format fails.
 Note that the DBMS log is the target for various debug or diagnostic information not related to SC930 and if not already enabled you may not want to enable it simply for the SC930 messages.
-[edit]
-Security Implications
+
+### Security Implications
 
 It's important to note that SC930 dumps *all* the query text that is processed by the DBMS server. This could include potentially sensitive information. For example an INSERT statement with the VALUES clause may include actual data to be inserted in the query text itself, if so this will appear in the SC930 trace files. If this was data being inserted into an encrypted column you would be able to read it in its unencrypted form. Also MODIFY TO ENCRYPT or a CREATE TABLE with encryption would suffer from this vulnerability.
+
 This behaviour is in line with the parameters of encryption of "data at rest" but the user needs to be aware of the implications. The recommendations are to not give the trace point privilege to any untrusted person and to place the SC930 logs in a suitably secure location, possibly on an encrypted filesystem.
-[edit]
-How to Tell If SC930 is Available
+
+### How to Tell If SC930 is Available
 
 One question which comes up frequently is how to tell is SC930, or a particular feature of it, is available in a particular Ingres version or patch.
 The policy with SC930 has been to include all new features to all existing supported versions of Ingres. Which means that for currently supported versions it will be possible to get a patch with all the SC930 features. At present this means 9.2, 10 10S (10.1) and 10.2. SC930 with limited features is available in later patches for Ingres 2.6, 2006 (9.0.4), 2006r2 (9.1) and 9.3
-[edit]
-Quick Test 1: Try the Trace Point!
+
+### Quick Test 1: Try the Trace Point!
 A very quick test is to try SET TRACE POINT SC930 in an sql session. If you see "E_SC0228 invalid SCF trace point specified" then SC930 is not implemented at all.
-[edit]
-Quick Test 2: SC1000
+
+### Quick Test 2: SC1000
 SCF trace points have a "help" trace point, SC1000. If you issue SET TRACE POINT SC1000 it will list the SCxxx trace points. For SC930 it will also list the options with the different parameters. So if, for example, it shows SC930 but not SC930 2 then you can see that QEP tracing has not been implemented in your version.
-[edit]
-Check Output Version
+
+### Check Output Version
 Features which cause a change in the output format cause the format version to be increased. This is the first number in brackets in the SESSION BEGINS record. Check against SC930 Output Format to see which features are available for that version.
-[edit]
-SIR/BUG List
+
+### SIR/BUG List
 The following is a list of SIR/BUG numbers relating to SC930. Check the patch notes for your patch for these bugs.
 129469
 Add lock wait, dio and cpu time to SC930 EQY record. The format of the
@@ -227,7 +233,9 @@ The SC930 format version associated with this change is 15. 128927 Add datatype 
         PARM:<datatype no>:<parameter no>=<parameter value>
 This is now changed to:
         PARM:<datatype no>,<length>,<precision>:<parameter no>=<parameter value>
+
 Note that the length is the internal length which is not necessarily the same as the declared length. For example a VARCHAR(10) would have a length of 12 which includes an extra 2 bytes for the length of the value itself. Also the precision in the case of DECIMAL values is the encoded value that represents both precision and scale. This is a two byte value where the high-order byte represents precision and the low-order one is the scale. The macros DB_P_DECODE_MACRO and DB_S_DECODE_MACRO may be used to decode the precision and scale respectively. These are defined in $II_SYSTEM/ingres/files/iiadd.h
+
 For datatypes where length and/or precision is not relevant the value shown will be 0.
 The SC930 format version associated with this change is 15. 128707 Add username and database to the SESSION ENDS record type of SC930 query tracing. The record now looks like this:
  SESSION ENDS:1384345081/961415000:(myuser  )(mydb  )
@@ -342,18 +350,17 @@ Original bug description above was vague. Actual change involved support for ANS
 120571 (GENERIC) Enable use of "set trace point sc930 1" to turn on session tracing. Also allow "set trace record '<filename>'" to specify file location.
 
 WARNING: this list of bugs was correct at time of writing and efforts will be made to make sure it is kept up to date, particularly with SIRs which add new features. However it may become out of date. If in doubt about a bug, check with Ingres Technical Support.
-[edit]
-Other SC930 Wiki Pages
+
+### Other SC930 Wiki Pages
 
 Wiki page for the Dynamic Playback tool Dynamic_Playback.
-Wiki page for the Static Playback tool Static_Playback.
-Page to raise/discuss features change requests Change requests for trace point SC930.
+
 Output Format (including history) SC930 Output Format.
 A program to convert output files to a more readable format SC930_Human_Readable_Format.
 A script to find long-running queries SC930_Long-Running_Queries
 A python program to find long-running queries SC930_LRQ
-[edit]
-Old Documents
+
+### Old Documents
 
 The following documents are available. They are out of date but may be useful for background.
 QueryRecording1-2.doc
