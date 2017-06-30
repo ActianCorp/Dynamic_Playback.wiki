@@ -427,16 +427,9 @@ WARNING: this list of bugs was correct at time of writing and efforts will be ma
 
 ### Other SC930 Wiki Pages
 
-Wiki page for the Dynamic Playback tool [Dynamic_Playback](https://blank).
+Wiki page for the Dynamic Playback tool [Dynamic_Playback](https://github.com/ActianCorp/Dynamic_Playback/wiki/Dynamic-Playback-set-up-and-usage-page).
 
 Output Format (including history) SC930 Output Format.
 A program to convert output files to a more readable format SC930_Human_Readable_Format.
 A script to find long-running queries SC930_Long-Running_Queries
 A python program to find long-running queries SC930_LRQ
-
-### Old Documents
-
-The following documents are available. They are out of date but may be useful for background.
-QueryRecording1-2.doc
-Capture-Playback Design.pdf
-SC930.pdf
