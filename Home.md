@@ -6,4 +6,5 @@ It allows entries recorded on one database to be played back on another, this cr
 ### We have some documentation to help you start using the tool below.
 For information on set up and usage of Dynamic Playback goto:
 * <https://github.com/ActianCorp/Dynamic_Playback/wiki/Dynamic-Playback-set-up-and-usage-page>
-
+* <https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing>
+* <https://github.com/ActianCorp/Dynamic_Playback/wiki/SC930-Output-Page>
