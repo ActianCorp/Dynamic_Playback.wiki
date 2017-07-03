@@ -129,65 +129,82 @@ PARM and PARMEXEC record types give values relating to specific datatypes. In mo
     Linestring (with Z co-ord & measure)95	"as above"		"as above"
     unknown		"< unknown type: don't know how to interpret data >"	output when the datatype id not recognised
 
-## Note about timezone offsets
-In the case of TIME WITH TIMEZONE (id 7) and TIMESTAMP WITH TIME ZONE (18) the TZOFF value in brackets is part of the data value itself e.g. 13:00:00.0-1:00 has an offset value of (-3600) regardless of the settings of the client.
-In the case of TIME WITHOUT TIME ZONE (id 6), TIME WITH LOCAL TIME ZONE (8), TIMESTAMP WITHOUT TIME ZONE (9) and TIMESTAMP WITH LOCAL TIME ZONE (19) the offset represents the offset from the client's timezone and GMT. So for example a TIME WITHOUT TIME ZONE inserted from a client where II_TIMEZONE_NAME=GMT8 would have an offset of (28800). Strictly speaking this is not part of the data value itself but it will be used when the value needs to be converted to a datatype which does have a timezone. Remember that these values are the parameter values as received but they are not necessarily the target types, so one could easily have a cursor insert for example where the PARM value is a TIMESTAMP WITHOUT TIME ZONE but the target column in the database table is an INGRESDATE. As such the value would be converted and stored as GMT. To do so it would treat the original value as being in the timezone of the client and apply the relevant offset when doing the conversion.
-Such a scenario is quite likely since the default behaviour of the Ingres ODBC driver is to send all date values as TIMESTAMP WITHOUT TIME ZONE.
+### Note about timezone offsets
+In the case of TIME WITH TIMEZONE (id 7) and TIMESTAMP WITH TIME ZONE (18) the TZOFF value in brackets is part of the data value itself e.g. 13:00:00.0-1:00 has an offset value of (-3600) regardless of the settings of the client.  
+In the case of TIME WITHOUT TIME ZONE (id 6), TIME WITH LOCAL TIME ZONE (8), TIMESTAMP WITHOUT TIME ZONE (9) and TIMESTAMP WITH LOCAL TIME ZONE (19) the offset represents the offset from the client's timezone and GMT. So for example a TIME WITHOUT TIME ZONE inserted from a client where II_TIMEZONE_NAME=GMT8 would have an offset of (28800). Strictly speaking this is not part of the data value itself but it will be used when the value needs to be converted to a datatype which does have a timezone. Remember that these values are the parameter values as received but they are not necessarily the target types, so one could easily have a cursor insert for example where the PARM value is a TIMESTAMP WITHOUT TIME ZONE but the target column in the database table is an INGRESDATE. As such the value would be converted and stored as GMT. To do so it would treat the original value as being in the timezone of the client and apply the relevant offset when doing the conversion.  
+Such a scenario is quite likely since the default behaviour of the Ingres ODBC driver is to send all date values as TIMESTAMP WITHOUT TIME ZONE.  
 The rationale behind showing the client timezone offset as if it were the data value's offset is that where the offset is needed (as with a conversion, or comparison) it is readily available. The alternative would be that the timezone of the client would need to be determined (at present this is not in the SC930 output) and applied. Also note that the offset displayed takes into account any daylight savings time associated with the timezone so e.g. the value 2012-01-03 10:00:00 sent from NA-PACIFIC would be displayed as 2012/1/3 36000 0 (-28800) since that timezone has an offset of -8 from GMT in January.
-[edit]
-SC930 Record Types
 
-ABORT
+## SC930 Record Types
+
+**ABORT**  
 Description:	ABORT occurs when the deprecated SQL statement ABORT has been issued.
 Format:	ABORT has no record-specific information
 Timestamp:	Yes
 Example:
-ABORT:1247473672/127000003:
+
+    ABORT:1247473672/127000003:
+
 Versions:
 v1 - introduced
 
-ABSAVE
+**ABSAVE**  
 Description:	ABSAVE occurs when the deprecated SQL statement ABORT TO SAVEPOINT has been issued.
 Format:	ABSAVE has no record-specific information
 Timestamp:	Yes
 Example:
-ABSAVE:1247473672/127000003:
+
+    ABSAVE:1247473672/127000003:
+
 Versions:
 v1 - introduced
-ADD-CURSORID
+
+**ADD-CURSORID**  
 Description:	ADD-CURSORID occurs when a cursor or prepared statement has been defined. The ID will appear in subsequent FETCH, EXECUTE and CLOSE records.
 Format:	(ID=<id1>/<id2>)(<cursorname>)
 Timestamp:	Yes
 Example:
-ADD-CURSORID:1282829760/596089000:(ID=67/12)(cat_grant )
+
+    ADD-CURSORID:1282829760/596089000:(ID=67/12)(cat_grant )
+
 Versions:
 v1 - introduced
-AUTOCOMMIT
+
+**AUTOCOMMIT**  
 Description:	AUTOCOMMIT occurs when the autocommit status of the session is changed
 Format:	AUTOCOMMIT has no record-specific information
 Timestamp:	Yes
 Example:
-AUTOCOMMIT:1247473672/127000003:
+
+    AUTOCOMMIT:1247473672/127000003:
+
 Versions:
 v1 - introduced
-BGNTRANS
+
+**BGNTRANS**  
 Description:	BGNTRANS occurs when the deprecated SQL statement BEGIN TRANSACTION has been issued.
 Format:	BGNTRANS has no record-specific information
 Timestamp:	Yes
 Example:
-BGNTRANS:1247473672/127000003:
+
+    BGNTRANS:1247473672/127000003:
+
 Versions:
 v1 - introduced
-CLOSE
+
+**CLOSE**  
 Description:	CLOSE occurs when a cursor is closed using SQL.
 Format:	(ID=<id1>/<id2>)
 Timestamp:	Yes
 Example:
-CLOSE:1282829760/723787000:(ID=67/12)
+
+    CLOSE:1282829760/723787000:(ID=67/12)
+
 Versions:
 v1 - introduced
 v10 - removed misleading ROWCOUNT=xx as it's not actually a rowcount and the real rowcount is available in the EQY record. Also this record now only applies to SQL, for QUEL see QCLOSE
-COL
+
+**COL**  
 Description:	COL describes an individual column for tuples returned by a SELECT (see TDESC)
 Format:	Column number:datatype:length:precision
 Columns are numbered from 0.
@@ -196,34 +213,46 @@ Precision is used for decimals and represents precision and scale.
 See the macros DB_P_DECODE_MACRO, DB_S_DECODE_MACRO in iicommon.h which are useful for interpreting these values.
 Timestamp:	No
 Example:
-COL:0:-20:300:0  - first column has a datatype of CHAR(300) WITH NULL
+
+    COL:0:-20:300:0  - first column has a datatype of CHAR(300) WITH NULL
+
 Versions:
 v4 - introduced
-COMMIT
+
+**COMMIT**  
 Description:	COMMIT occurs when the session's transaction is about to commit
 Format:	COMMIT has no record-specific information
 Timestamp:	Yes
 Example:
-COMMIT:1247473672/127000003:
+
+    COMMIT:1247473672/127000003:
+
 Versions:
 v1 - introduced
-CQEP
+
+**CQEP**  
 Description:	CQEP shows the equivalent of SET QEP CONCISE.
 Format:	<qep text>
 This output is associated with SET SC930 2 4
 Timestamp:	NO
 Example:
-CQEP:QUERY PLAN 1,1, no timeout, of main query  | {Hash Join(i) Heap Pages 1 Tups 1 D2 C0 {Proj-rest Heap Pages 1 Tups 1 D1 C0 {table1 (a) Heap Pages 9 Tups 1 Partitions 3 }}{Proj-rest Heap Pages 1 Tups 1 D1 C0 {table2 (b) Heap Pages 9 Tups 1 Partitions 3 }}};
+
+    CQEP:QUERY PLAN 1,1, no timeout, of main query  | {Hash Join(i) Heap Pages 1 Tups 1 D2 C0 {Proj-rest Heap Pages 1 Tups 1 D1 C0 {table1 (a) Heap Pages 9 Tups 1 Partitions 3 }}{Proj-rest Heap Pages 1 Tups 1 D1 C0 {table2 (b) Heap Pages 9 Tups 1 Partitions 3 }}};
+
 Versions:
 v16 - introduced
-DDLCONCUR
+
+**DDLCONCUR**  
 Description:	DDLCONCUR occurs when the session's DDL concurrency status is changed. Only applies to a Star database
 Format:	DDLCONCUR has no record-specific information
 Timestamp:	Yes
 Example:
-DDLCONCUR:1247473672/127000003:
+
+    DDLCONCUR:1247473672/127000003:
+
 Versions:
 v1 - introduced
+
 DELETE CURSOR
 Description:	DELETE CURSOR occurs when the SQL statement DELETE FROM table WHERE CURRENT OF cursor is issued.
 Format:	(ID=<id1>/<id2>)(<cursorname>)
