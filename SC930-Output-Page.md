@@ -355,7 +355,7 @@ Format:	<parm datatype>,<length>,<precision-scale value>:<parmno>=<value>
 * precision-scale, in the case of DECIMAL values is the encoded value that represents both precision and scale. This is a two byte value where the high-order byte represents precision and the low-order one is the scale. The macros DB_P_DECODE_MACRO and DB_S_DECODE_MACRO may be used to decode the precision and scale respectively. These are defined in $II_SYSTEM/ingres/files/iiadd.h
 * where length/precision-scale are not relevant to the datatype they will appear as 0.
 * See Datatypes section for information on how the parameter values are formatted.  
-Timestamp: NO
+Timestamp: NO  
 Examples:
 
     PARM:30,4,0:0=1                                  
@@ -379,7 +379,7 @@ Format:	<parm datatype>,<length>,<precision-scale>:<parmno>(parm name)=<value>
 * precision-scale, in the case of DECIMAL values is the encoded value that represents both precision and scale. This is a two byte value where the high-order byte represents precision and the low-order one is the scale. The macros DB_P_DECODE_MACRO and DB_S_DECODE_MACRO may be used to decode the precision and scale respectively. These are defined in $II_SYSTEM/ingres/files/iiadd.h
 * where length/precision-scale are not relevant to the datatype they will appear as 0.
 * See Datatypes section for information on how the parameter values are formatted.  
-Timestamp: NO
+Timestamp: NO  
 Example:
 
     PARMEXEC:21,9,0:0(dbname)='c146265'
