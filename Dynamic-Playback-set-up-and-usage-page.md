@@ -132,7 +132,7 @@ To build on Windows:
 ### Getting started
 
 ### Step 1: Getting session files from SC930
-See DBMS Server Query Tracing for information about how to capture playback trace files.
+See [DBMS Server Query Tracing](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing) for information about how to capture playback trace files.
 
 ### Step 2: Preprocess
 Go to the directory that contains your session files and run the Preprocessor:
