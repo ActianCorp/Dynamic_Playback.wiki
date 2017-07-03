@@ -146,7 +146,7 @@ Example:
     ABORT:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **ABSAVE**  
 Description:	ABSAVE occurs when the deprecated SQL statement ABORT TO SAVEPOINT has been issued.
@@ -157,7 +157,7 @@ Example:
     ABSAVE:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **ADD-CURSORID**  
 Description:	ADD-CURSORID occurs when a cursor or prepared statement has been defined. The ID will appear in subsequent FETCH, EXECUTE and CLOSE records.
@@ -168,7 +168,7 @@ Example:
     ADD-CURSORID:1282829760/596089000:(ID=67/12)(cat_grant )
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **AUTOCOMMIT**  
 Description:	AUTOCOMMIT occurs when the autocommit status of the session is changed
@@ -179,7 +179,7 @@ Example:
     AUTOCOMMIT:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **BGNTRANS**  
 Description:	BGNTRANS occurs when the deprecated SQL statement BEGIN TRANSACTION has been issued.
@@ -190,7 +190,7 @@ Example:
     BGNTRANS:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **CLOSE**  
 Description:	CLOSE occurs when a cursor is closed using SQL.
@@ -201,8 +201,8 @@ Example:
     CLOSE:1282829760/723787000:(ID=67/12)
 
 Versions:
-v1 - introduced
-v10 - removed misleading ROWCOUNT=xx as it's not actually a rowcount and the real rowcount is available in the EQY record. Also this record now only applies to SQL, for QUEL see QCLOSE
+* v1 - introduced
+* v10 - removed misleading ROWCOUNT=xx as it's not actually a rowcount and the real rowcount is available in the EQY record. Also this record now only applies to SQL, for QUEL see QCLOSE
 
 **COL**  
 Description:	COL describes an individual column for tuples returned by a SELECT (see TDESC)
@@ -217,7 +217,7 @@ Example:
     COL:0:-20:300:0  - first column has a datatype of CHAR(300) WITH NULL
 
 Versions:
-v4 - introduced
+* v4 - introduced
 
 **COMMIT**  
 Description:	COMMIT occurs when the session's transaction is about to commit
@@ -228,7 +228,7 @@ Example:
     COMMIT:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **CQEP**  
 Description:	CQEP shows the equivalent of SET QEP CONCISE.
@@ -240,7 +240,7 @@ Example:
     CQEP:QUERY PLAN 1,1, no timeout, of main query  | {Hash Join(i) Heap Pages 1 Tups 1 D2 C0 {Proj-rest Heap Pages 1 Tups 1 D1 C0 {table1 (a) Heap Pages 9 Tups 1 Partitions 3 }}{Proj-rest Heap Pages 1 Tups 1 D1 C0 {table2 (b) Heap Pages 9 Tups 1 Partitions 3 }}};
 
 Versions:
-v16 - introduced
+* v16 - introduced
 
 **DDLCONCUR**  
 Description:	DDLCONCUR occurs when the session's DDL concurrency status is changed. Only applies to a Star database
@@ -251,7 +251,7 @@ Example:
     DDLCONCUR:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **DELETE CURSOR**  
 Description:	DELETE CURSOR occurs when the SQL statement DELETE FROM table WHERE CURRENT OF cursor is issued.
@@ -262,7 +262,7 @@ Example:
     DELETE CURSOR:1285161693/892220000:(ID=303/1)(pm_cursor_static )
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **ENDTRANS**  
 Description:	ENDTRANS occurs when the deprecated SQL statement END TRANSACTION has been issued.
@@ -273,7 +273,7 @@ Example:
     ENDTRANS:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **EQY**  
 Description:	EQY occurs when the DBMS passes control back to the front-end program. Colloquially it is an "End-Query" record but whether this is a helpful description depends on how one defines the scope of a query. A typical cursor operation will have ADD-CURSORID, FETCH and CLOSE records and each will have a corresponding EQY record.
@@ -294,9 +294,9 @@ query completed successfully and is not in a transaction
 
 query returned error E_US07D9 and is not in a transaction
 Versions:
-v8 - introduced
-v17 - cpu, dior, diow and lock_wait added.
-v19 - Transaction State (In TX = 1, Not in TX = 0)
+* v8 - introduced
+* v17 - cpu, dior, diow and lock_wait added.
+* v19 - Transaction State (In TX = 1, Not in TX = 0)
 
 **EXECUTE**  
 Description:	EXECUTE occurs when a prepared statement is executed.
@@ -307,7 +307,7 @@ Example:
     EXECUTE:1284742157/818910000:(ID=18/1)(ducommon4  )
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **EXECUTE PROCEDURE**  
 Description:	EXECUTE PROCEDURE occurs when a database procedure is executed.
@@ -318,7 +318,7 @@ Example:
     EXECUTE PROCEDURE:1284998438/221201000:(ID=0/0)(b120620_2p)
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **FETCH**  
 Description:	FETCH occurs when a cursor fetch is performed via SQL i.e. EXEC SQL FETCH
@@ -329,8 +329,8 @@ Example:
     FETCH:1282829760/723787000:(ID=67/12)
 
 Versions:
-v1 - introduced
-v10 - removed misleading ROWCOUNT=xx as it's not actually a rowcount and the real rowcount is available in the EQY record. Also this record now only applies to SQL, for QUEL see QFETCH
+* v1 - introduced
+* v10 - removed misleading ROWCOUNT=xx as it's not actually a rowcount and the real rowcount is available in the EQY record. Also this record now only applies to SQL, for QUEL see QFETCH
 
 **IVW**  
 Description:	IVW shows the Vectorwise algebra for the query. That is it shows the query in the form the Vectorwise engine understands.
@@ -344,7 +344,7 @@ Example:
     __VT_1_0_2_1._col2_2] ), [0, 10]) 
 
 Versions:
-v12 - introduced
+* v12 - introduced
 
 **PARM**  
 Description:	PARM describes the parameters to a query. These are the values represented by ~V in the query text
@@ -364,11 +364,11 @@ Examples:
     PARM:10,6,2562:3=10.23
 
 Versions:
-v1 - introduced
-v2 - fixes to ingresdate format output
-v4 - removed timestamp
-v7 - added length for format type of BYTE and VARYING BYTE
-v15 - added length and precision-scale.
+* v1 - introduced
+* v2 - fixes to ingresdate format output
+* v4 - removed timestamp
+* v7 - added length for format type of BYTE and VARYING BYTE
+* v15 - added length and precision-scale.
 
 **PARMEXEC**  
 Description:	PARMEXEC describes the parameters to a database procedure.
@@ -385,10 +385,10 @@ Example:
     PARMEXEC:21,9,0:0(dbname)='c146265'
 
 Versions:
-v1 - introduced,
-v2 - fixes to ingresdate format output
-v4 - removed timestamp
-v15 - added length and precision-scale
+* v1 - introduced,
+* v2 - fixes to ingresdate format output
+* v4 - removed timestamp
+* v15 - added length and precision-scale
 
 **PREPCOMMIT (SECURE)**  
 Description:	PREPCOMMIT occurs when the SQL statement PREPARE TO COMMIT has been issued.
@@ -400,8 +400,8 @@ Example:
     PREPCOMMIT:1288966458/387281000:4cd4113a:613f6100
 
 Versions:
-v1 - introduced (as SECURE)
-v9 - renamed to PREPCOMMIT and distributed transaction id added
+* v1 - introduced (as SECURE)
+* v9 - renamed to PREPCOMMIT and distributed transaction id added
 
 **QCLOSE**  
 Description:	QCLOSE occurs when a cursor is closed using QUEL.
@@ -412,7 +412,7 @@ Example:
     QCLOSE:1282829760/723787000:(ID=67/12)
 
 Versions:
-v10 - introduced
+* v10 - introduced
 
 **QEP**  
 Description:	QEP shows the equivalent of SET QEP. There will be one QEP record per line of qep output.
@@ -480,10 +480,10 @@ Examples:
     QEP:cHashed(NU)
 
 Versions:
-v3 - introduced
-v8 - changed to segmented style by default
-v15 - concise QEP format added
-v16 - separated concise format to CQEP
+* v3 - introduced
+* v8 - changed to segmented style by default
+* v15 - concise QEP format added
+* v16 - separated concise format to CQEP
 
 **QFETCH**_
 Description:	FETCH occurs when a cursor fetch is performed via QUEL i.e. RETRIEVE CURSOR cursor_name
@@ -494,7 +494,7 @@ Example:
     QFETCH:1282829760/723787000:(ID=67/12)
 
 Versions:
-v10 - introduced
+* v10 - introduced
 
 **QRY (QUERY)**  
 Description:	QRY/QUERY shows an SQL statement.
@@ -505,9 +505,9 @@ Example:
     QRY:1270560481/402490000?select user_name, dba_name from iidbconstants;
 
 Versions:
-v1 - introduced (as QUERY)
-v4 - changed QUERY to QRY
-v5 - changed ':' before query text to '?' to assist general purpose lexers
+* v1 - introduced (as QUERY)
+* v4 - changed QUERY to QRY
+* v5 - changed ':' before query text to '?' to assist general purpose lexers
 
 **QUEL**  
 Description:	QUEL shows a QUEL statement.
@@ -518,8 +518,8 @@ Example:
     QUEL:1284742158/186028000?range of i=iiintegrity
 
 Versions:
-v1 - introduced
-v5 - changed ':' before query text to '?' to assist general purpose lexers
+* v1 - introduced
+* v5 - changed ':' before query text to '?' to assist general purpose lexers
 
 **REQUEL**  
 Description:	REQUEL occurs when a QUEL statement is re-parsed due to a repeated query being invalidated or aged out of cache.
@@ -530,8 +530,8 @@ Example:
     REQUEL:1285147555/981200000?retrieve(du_usrstat=iiuser.status)where iiuser.name= ~V
 
 Versions:
-v2 - introduced
-v5 - changed ':' before query text to '?' to assist general purpose lexers
+* v2 - introduced
+* v5 - changed ':' before query text to '?' to assist general purpose lexers
 
 **REQUERY**  
 Description:	REQUERY occurs when an SQL statement is re-parsed due to a repeated query, or database procedure being invalidated or aged out of cache.
@@ -546,8 +546,8 @@ Example:
     INTERNAL; END
 
 Versions:
-v2 - introduced
-v5 - changed ':' before query text to '?' to assist general purpose lexers
+* v2 - introduced
+* v5 - changed ':' before query text to '?' to assist general purpose lexers
 
 **RLSAVE**  
 Description:	RLSAVE occurs when the SQL statement ROLLBACK TO SAVEPOINT has been issued.
@@ -558,7 +558,7 @@ Example:
     RLSAVE:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **ROLLBACK**  
 Description:	ROLLBACK occurs when the session's transaction is about to rollback
@@ -569,7 +569,7 @@ Example:
     ROLLBACK:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **SESSION BEGINS(<version>)**  
 Description:	SESSION BEGINS occurs when a session first connects to the DBMS
@@ -585,11 +585,11 @@ Example:
     (SVRCL=INGRES )(mydb  )(4cd4113a:613f6100)(104834)
 
 Versions:
-v1 - introduced
-v3 - role and group added
-v6 - server class added
-v9 - database name, high and low xids added
-v18 - Unique session ID (not support in Ingres 10.2 and below. A zero value is generated instead).
+* v1 - introduced
+* v3 - role and group added
+* v6 - server class added
+* v9 - database name, high and low xids added
+* v18 - Unique session ID (not support in Ingres 10.2 and below. A zero value is generated instead).
 Version number increased with each version.
 
 **SESSION ENDS**  
@@ -601,8 +601,8 @@ Example:
     SESSION ENDS:1384345081/961415000:GCA dropped:(ingres   )(iidbdb    )
 
 Versions:
-v13 - introduced
-v14 - username, database added
+* v13 - introduced
+* v14 - username, database added
 
 **SVEPOINT**  
 Description:	SVEPOINT occurs when the SQL statement SAVEPOINT has been issued.
@@ -613,7 +613,7 @@ Example:
     SVEPOINT:1247473672/127000003:
 
 Versions:
-v1 - introduced
+* v1 - introduced
 
 **TDESC**  
 Description:	TDESC describes the tuples returned by a SELECT. It is followed by a COL record for each of the columns in the tuple.
@@ -625,13 +625,13 @@ Example:
     TDESC:4:13:252:17
 
 Versions:
-v4 - introduced
+* v4 - introduced
 
 **UNKNOWN**  
 Description:	UNKNOWN is the default used when the record type is not recognised. It shouldn't normally be seen and may indicate a bug or a diag version of SC930
 Timestamp:	No
 Versions:
-v4 - introduced
+* v4 - introduced
 
 **XA_COMM**  
 Description:	XA_COMM occurs when an xa_commit operation is processed
@@ -642,7 +642,7 @@ Example:
     XA_COMM:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
 
 Versions:
-v9 - introduced
+* v9 - introduced
 
 **XA_END**  
 Description:	XA_END occurs when an xa_end operation is processed
@@ -653,7 +653,7 @@ Example:
     XA_END:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
 
 Versions:
-v9 - introduced
+* v9 - introduced
 
 **XA_PREP**  
 Description:	XA_PREP occurs when an xa_prepare operation is processed
@@ -664,7 +664,7 @@ Example:
     XA_PREP:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
 
 Versions:
-v9 - introduced
+* v9 - introduced
 
 **XA_RBCK**  
 Description:	XA_RBCK occurs when an xa_rollback operation is processed
@@ -675,7 +675,7 @@ Example:
     XA_RBCK:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
 
 Versions:
-v9 - introduced
+* v9 - introduced
 
 **XA_STRT**  
 Description:	XA_STRT occurs when an xa_start operation is processed
@@ -686,28 +686,29 @@ Example:
     XA_STRT:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
 
 Versions:
-v9 - introduced
+* v9 - introduced
 
 **XA_UNKNOWN**  
 Description:	XA_UNKNOWN is the default used when an XA operation is being traced but the internal indicator of the operation is not recognised. It shouldn't normally be seen and may indicate a bug or a diag version of SC930.
 Format: QM-<xa operation number>:XID(<XA distributed Tx id>):<XA flags>:<XA error code>
 Timestamp:	Yes
 Versions:
-v9 - introduced
+* v9 - introduced
 
 ## Changes By Version
 
 
 ### Version 1
 This was the initial numbered version. The following record types were implemented:
-	ABORT		ABSAVE	ADD-CURSORID
-	AUTOCOMMIT	BGNTRANS	CLOSE
-	COMMIT		DDLCONCUR	DELETE CURSOR
-	ENDTRANS	EXECUTE	EXECUTE PROCEDURE
-	FETCH		PARM	PARMEXEC
-	QUEL		QUERY	RLSAVE
-	ROLLBACK	SECURE	SESSION BEGINS
-	SVEPOINT
+
+	ABORT		ABSAVE		ADD-CURSORID  
+	AUTOCOMMIT	BGNTRANS	CLOSE  
+	COMMIT		DDLCONCUR	DELETE CURSOR  
+	ENDTRANS	EXECUTE		EXECUTE PROCEDURE  
+	FETCH		PARM		PARMEXEC  
+	QUEL		QUERY		RLSAVE  
+	ROLLBACK	SECURE		SESSION BEGINS  
+	SVEPOINT  
 Initial bug 120571, 'master bug' 122137 - all SC930 changes are linked to this bug.
 
 ### Version 2
