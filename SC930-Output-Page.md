@@ -3,31 +3,31 @@ Current Version is 20
 This document describes the output format for SC930 DBMS query tracing. SC930 output has a version number which is changed whenever the output format is changed. The version number is the number in brackets on the SESSION BEGINS record.
 
 ##Contents  
-1 General Record Format  
-2 Datatype Values  
-2.1 Note about timezone offsets  
-3 SC930 Record Types  
-4 Changes By Version  
-4.1 Version 1  
-4.2 Version 2  
-4.3 Version 3  
-4.4 Version 4  
-4.5 Version 5  
-4.6 Version 6  
-4.7 Version 7  
-4.8 Version 8  
-4.9 Version 9  
-4.10 Version 10  
-4.11 Version 11  
-4.12 Version 12  
-4.13 Version 13  
-4.14 Version 14  
-4.15 Version 15  
-4.16 Version 16  
-4.17 Version 17  
-4.18 Version 18  
-4.19 Version 19  
-4.20 Version 20  
+1	General Record Format  
+2	Datatype Values  
+2.1	Note about timezone offsets  
+3	SC930 Record Types  
+4	Changes By Version  
+4.1	Version 1  
+4.2	Version 2  
+4.3	Version 3  
+4.4	Version 4  
+4.5	Version 5  
+4.6	Version 6  
+4.7	Version 7  
+4.8	Version 8  
+4.9	Version 9  
+4.10	Version 10  
+4.11	Version 11  
+4.12	Version 12  
+4.13	Version 13  
+4.14	Version 14  
+4.15	Version 15  
+4.16	Version 16  
+4.17	Version 17  
+4.18	Version 18  
+4.19	Version 19  
+4.20	Version 20  
 
 ## General Record Format
 
@@ -354,7 +354,7 @@ Format:	<parm datatype>,<length>,<precision-scale value>:<parmno>=<value>
 * length is the internal length not the declared length, e.g. in the case of VARCHAR it would be the value length+2
 * precision-scale, in the case of DECIMAL values is the encoded value that represents both precision and scale. This is a two byte value where the high-order byte represents precision and the low-order one is the scale. The macros DB_P_DECODE_MACRO and DB_S_DECODE_MACRO may be used to decode the precision and scale respectively. These are defined in $II_SYSTEM/ingres/files/iiadd.h
 * where length/precision-scale are not relevant to the datatype they will appear as 0.
-See Datatypes section for information on how the parameter values are formatted
+* See Datatypes section for information on how the parameter values are formatted
 Timestamp:	NO
 Examples:
 
@@ -370,108 +370,120 @@ v4 - removed timestamp
 v7 - added length for format type of BYTE and VARYING BYTE
 v15 - added length and precision-scale.
 
-PARMEXEC
+**PARMEXEC**  
 Description:	PARMEXEC describes the parameters to a database procedure.
 Format:	<parm datatype>,<length>,<precision-scale>:<parmno>(parm name)=<value>
-parameters are numbered from 0
-Datatypes are the internal numeric ids
-length is the internal length not the declared length, e.g. in the case of VARCHAR it would be the value length+2
-precision-scale, in the case of DECIMAL values is the encoded value that represents both precision and scale. This is a two byte value where the high-order byte represents precision and the low-order one is the scale. The macros DB_P_DECODE_MACRO and DB_S_DECODE_MACRO may be used to decode the precision and scale respectively. These are defined in $II_SYSTEM/ingres/files/iiadd.h
-where length/precision-scale are not relevant to the datatype they will appear as 0.
-See Datatypes section for information on how the parameter values are formatted
+* parameters are numbered from 0
+* Datatypes are the internal numeric ids
+* length is the internal length not the declared length, e.g. in the case of VARCHAR it would be the value length+2
+* precision-scale, in the case of DECIMAL values is the encoded value that represents both precision and scale. This is a two byte value where the high-order byte represents precision and the low-order one is the scale. The macros DB_P_DECODE_MACRO and DB_S_DECODE_MACRO may be used to decode the precision and scale respectively. These are defined in $II_SYSTEM/ingres/files/iiadd.h
+* where length/precision-scale are not relevant to the datatype they will appear as 0.
+* See Datatypes section for information on how the parameter values are formatted
 Timestamp:	NO
 Example:
-PARMEXEC:21,9,0:0(dbname)='c146265'
+
+    PARMEXEC:21,9,0:0(dbname)='c146265'
+
 Versions:
 v1 - introduced,
 v2 - fixes to ingresdate format output
 v4 - removed timestamp
 v15 - added length and precision-scale
-PREPCOMMIT (SECURE)
+
+**PREPCOMMIT (SECURE)**  
 Description:	PREPCOMMIT occurs when the SQL statement PREPARE TO COMMIT has been issued.
 Format:	<high xid:low xid>
 where high xid and low xid are the high and low components of the distributed transaction id.
 Timestamp:	Yes
 Example:
-PREPCOMMIT:1288966458/387281000:4cd4113a:613f6100
+
+    PREPCOMMIT:1288966458/387281000:4cd4113a:613f6100
+
 Versions:
 v1 - introduced (as SECURE)
 v9 - renamed to PREPCOMMIT and distributed transaction id added
-QCLOSE
+
+**QCLOSE**  
 Description:	QCLOSE occurs when a cursor is closed using QUEL.
 Format:	(ID=<id1>/<id2>)
 Timestamp:	Yes
 Example:
-QCLOSE:1282829760/723787000:(ID=67/12)
+
+    QCLOSE:1282829760/723787000:(ID=67/12)
+
 Versions:
 v10 - introduced
-QEP
+
+**QEP**  
 Description:	QEP shows the equivalent of SET QEP. There will be one QEP record per line of qep output.
 Format:	<qep text>
 By default output is in the SET QEP SEGMENTED format. This can be switched with SET SC930 2 2 (tree).
 Timestamp:	NO
 Examples:
-QEP:QUERY PLAN 1,1, no timeout, of main query
-QEP:
-QEP:            Proj-rest
-QEP:            Heap
-QEP:            Pages 2 Tups 113
-QEP:            D1 C1
-QEP: /
-QEP:cat_grant
-QEP:Heap
-QEP:Pages 4 Tups 113
+
+    QEP:QUERY PLAN 1,1, no timeout, of main query
+    QEP:
+    QEP:            Proj-rest
+    QEP:            Heap
+    QEP:            Pages 2 Tups 113
+    QEP:            D1 C1
+    QEP: /
+    QEP:cat_grant
+    QEP:Heap
+    QEP:Pages 4 Tups 113
 		
-QEP:QUERY PLAN 1,1, timed out, of main query
-QEP:
-QEP:                                    Cart-Prod
-QEP:                                    Heap
-QEP:                                    Pages 3869893 Tups 3869893
-QEP:                                    D27 C39201
-QEP:             /                                              \
-QEP:            Cart-Prod                                       Proj-rest
-QEP:            Heap                                            Heap
-QEP:            Pages 12325 Tups 24649                          Pages 40 Tups 157
-QEP:            D18 C253                                        D9 C2
-QEP: /                      \                        /
-QEP:------------            ------------            iirelation
-QEP:|Connector |            |Connector |            cHashed(NU)
-QEP:|          |            |          |            Pages 39 Tups 157
-QEP:|    1     |            |    2     |
-QEP:------------            ------------
-QEP:            ------------
-QEP:            |Connector |
-QEP:            |          |
-QEP:            |    1     |
-QEP:            ------------
-QEP:                  |
-QEP:            Proj-rest
-QEP:            Heap
-QEP:            Pages 40 Tups 157
-QEP:            D9 C2
-QEP: /
-QEP:iirelation
-QEP:cHashed(NU)
-QEP:Pages 39 Tups 157
-QEP:            ------------
-QEP:            |Connector |
-QEP:            |          |
-QEP:            |    2     |
-QEP:            ------------
-QEP:                  |
-QEP:            Proj-rest
-QEP:            Heap
-QEP:            Pages 40 Tups 157
-QEP:            D9 C2
-QEP: /
-QEP:iirelation
-QEP:cHashed(NU)
+    QEP:QUERY PLAN 1,1, timed out, of main query
+    QEP:
+    QEP:                                    Cart-Prod
+    QEP:                                    Heap
+    QEP:                                    Pages 3869893 Tups 3869893
+    QEP:                                    D27 C39201
+    QEP:             /                                              \
+    QEP:            Cart-Prod                                       Proj-rest
+    QEP:            Heap                                            Heap
+    QEP:            Pages 12325 Tups 24649                          Pages 40 Tups 157
+    QEP:            D18 C253                                        D9 C2
+    QEP: /                      \                        /
+    QEP:------------            ------------            iirelation
+    QEP:|Connector |            |Connector |            cHashed(NU)
+    QEP:|          |            |          |            Pages 39 Tups 157
+    QEP:|    1     |            |    2     |
+    QEP:------------            ------------
+    QEP:            ------------
+    QEP:            |Connector |
+    QEP:            |          |
+    QEP:            |    1     |
+    QEP:            ------------
+    QEP:                  |
+    QEP:            Proj-rest
+    QEP:            Heap
+    QEP:            Pages 40 Tups 157
+    QEP:            D9 C2
+    QEP: /
+    QEP:iirelation
+    QEP:cHashed(NU)
+    QEP:Pages 39 Tups 157
+    QEP:            ------------
+    QEP:            |Connector |
+    QEP:            |          |
+    QEP:            |    2     |
+    QEP:            ------------
+    QEP:                  |
+    QEP:            Proj-rest
+    QEP:            Heap
+    QEP:            Pages 40 Tups 157
+    QEP:            D9 C2
+    QEP: /
+    QEP:iirelation
+    QEP:cHashed(NU)
+
 Versions:
 v3 - introduced
 v8 - changed to segmented style by default
 v15 - concise QEP format added
 v16 - separated concise format to CQEP
-QFETCH
+
+**QFETCH**_
 Description:	FETCH occurs when a cursor fetch is performed via QUEL i.e. RETRIEVE CURSOR cursor_name
 Format:	(ID=<id1>/<id2>)
 Timestamp:	Yes
