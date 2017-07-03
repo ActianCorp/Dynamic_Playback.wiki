@@ -430,8 +430,10 @@ Examples:
     QEP: /
     QEP:cat_grant
     QEP:Heap
-    QEP:Pages 4 Tups 113
-		
+    QEP:Pages 4 Tups 113  
+
+
+
     QEP:QUERY PLAN 1,1, timed out, of main query
     QEP:
     QEP:                                    Cart-Prod
@@ -488,68 +490,88 @@ Description:	FETCH occurs when a cursor fetch is performed via QUEL i.e. RETRIEV
 Format:	(ID=<id1>/<id2>)
 Timestamp:	Yes
 Example:
-QFETCH:1282829760/723787000:(ID=67/12)
+
+    QFETCH:1282829760/723787000:(ID=67/12)
+
 Versions:
 v10 - introduced
-QRY (QUERY)
+
+**QRY (QUERY)**  
 Description:	QRY/QUERY shows an SQL statement.
 Format:	<SQL query text>
 Timestamp:	Yes
 Example:
-QRY:1270560481/402490000?select user_name, dba_name from iidbconstants;
+
+    QRY:1270560481/402490000?select user_name, dba_name from iidbconstants;
+
 Versions:
 v1 - introduced (as QUERY)
 v4 - changed QUERY to QRY
 v5 - changed ':' before query text to '?' to assist general purpose lexers
-QUEL
+
+**QUEL**  
 Description:	QUEL shows a QUEL statement.
 Format:	<QUEL query text>
 Timestamp:	Yes
 Example:
-QUEL:1284742158/186028000?range of i=iiintegrity
+
+    QUEL:1284742158/186028000?range of i=iiintegrity
+
 Versions:
 v1 - introduced
 v5 - changed ':' before query text to '?' to assist general purpose lexers
-REQUEL
+
+**REQUEL**  
 Description:	REQUEL occurs when a QUEL statement is re-parsed due to a repeated query being invalidated or aged out of cache.
 Format:	<QUEL query text>
 Timestamp:	Yes
 Example:
-REQUEL:1285147555/981200000?retrieve(du_usrstat=iiuser.status)where iiuser.name= ~V
+
+    REQUEL:1285147555/981200000?retrieve(du_usrstat=iiuser.status)where iiuser.name= ~V
+
 Versions:
 v2 - introduced
 v5 - changed ':' before query text to '?' to assist general purpose lexers
-REQUERY
+
+**REQUERY**  
 Description:	REQUERY occurs when an SQL statement is re-parsed due to a repeated query, or database procedure being invalidated or aged out of cache.
 Format:	<SQL query text>
 Timestamp:	Yes
 Example:
-REQUERY:1282829760/730886000?create procedure  iiqef_alter_db(   dbname = char(32) not 
-null not default, access_on = integer not null not default, access_off = integer not 
-null not default, service_on = integer not null not default, service_off = integer not 
-null not default, last_table_id =  integer not null not default) AS BEGIN EXECUTE 
-INTERNAL; END
+
+    REQUERY:1282829760/730886000?create procedure  iiqef_alter_db(   dbname = char(32) not 
+    null not default, access_on = integer not null not default, access_off = integer not 
+    null not default, service_on = integer not null not default, service_off = integer not 
+    null not default, last_table_id =  integer not null not default) AS BEGIN EXECUTE 
+    INTERNAL; END
+
 Versions:
 v2 - introduced
 v5 - changed ':' before query text to '?' to assist general purpose lexers
-RLSAVE
+
+**RLSAVE**  
 Description:	RLSAVE occurs when the SQL statement ROLLBACK TO SAVEPOINT has been issued.
 Format:	RLSAVE has no record-specific information
 Timestamp:	Yes
 Example:
-RLSAVE:1247473672/127000003:
+
+    RLSAVE:1247473672/127000003:
+
 Versions:
 v1 - introduced
-ROLLBACK
+
+**ROLLBACK**  
 Description:	ROLLBACK occurs when the session's transaction is about to rollback
 Format:	ROLLBACK has no record-specific information
 Timestamp:	Yes
 Example:
-ROLLBACK:1247473672/127000003:
+
+    ROLLBACK:1247473672/127000003:
+
 Versions:
 v1 - introduced
 
-SESSION BEGINS(<version>)
+**SESSION BEGINS(<version>)**  
 Description:	SESSION BEGINS occurs when a session first connects to the DBMS
 Format:	(DBID=<db_id>)(<user name>)(<role>)(<group>)(SVRCL=<server class>)(<database name>)(<high xid>:<low xid>)(unique_sess_id)
 The db_id is the numeric database id. It is the same as db_id from the iidatabase in iidbdb. infodb also reports it but in hex, the value here is in decimal.
@@ -558,8 +580,10 @@ high xid and low xid are the high and low components of the distributed transact
 The unique_sess_id session ID is a session ID is a value that is not reused and is unique across servers.
 Timestamp:	Yes
 Example:
-SESSION BEGINS(9):1285169441/689514000:(DBID=1281353063)(testenv )(myrole )(mygroup )
-(SVRCL=INGRES )(mydb  )(4cd4113a:613f6100)(104834)
+
+    SESSION BEGINS(9):1285169441/689514000:(DBID=1281353063)(testenv )(myrole )(mygroup )
+    (SVRCL=INGRES )(mydb  )(4cd4113a:613f6100)(104834)
+
 Versions:
 v1 - introduced
 v3 - role and group added
@@ -567,173 +591,195 @@ v6 - server class added
 v9 - database name, high and low xids added
 v18 - Unique session ID (not support in Ingres 10.2 and below. A zero value is generated instead).
 Version number increased with each version.
-SESSION ENDS
+
+**SESSION ENDS**  
 Description:	SESSION ENDS occurs when a session disconnects or is terminated. If the session terminated with a dropped GCA connection then the text "GCA dropped" appears. This will usually indicate a session that was killed, removed or died in some way.
 Format:	["GCA dropped":](<user name>)(<database name>)
 Timestamp:	Yes
 Example:
-SESSION ENDS:1384345081/961415000:GCA dropped:(ingres   )(iidbdb    )
+
+    SESSION ENDS:1384345081/961415000:GCA dropped:(ingres   )(iidbdb    )
+
 Versions:
 v13 - introduced
 v14 - username, database added
 
-SVEPOINT
+**SVEPOINT**  
 Description:	SVEPOINT occurs when the SQL statement SAVEPOINT has been issued.
 Format:	SVEPOINT has no record-specific information
 Timestamp:	Yes
 Example:
-SVEPOINT:1247473672/127000003:
+
+    SVEPOINT:1247473672/127000003:
+
 Versions:
 v1 - introduced
-TDESC
+
+**TDESC**  
 Description:	TDESC describes the tuples returned by a SELECT. It is followed by a COL record for each of the columns in the tuple.
 Format:	tuple descriptor id:column count:overall tuple length:result modifier bitmask
 (The result modifier bitmask is as described in gca.h.)
 Timestamp:	No
 Example:
-TDESC:4:13:252:17
+
+    TDESC:4:13:252:17
+
 Versions:
 v4 - introduced
-UNKNOWN
+
+**UNKNOWN**  
 Description:	UNKNOWN is the default used when the record type is not recognised. It shouldn't normally be seen and may indicate a bug or a diag version of SC930
 Timestamp:	No
 Versions:
 v4 - introduced
-XA_COMM
+
+**XA_COMM**  
 Description:	XA_COMM occurs when an xa_commit operation is processed
 Format: XID(<XA distributed Tx id>):<XA flags>:<XA error code>
 Timestamp:	Yes
 Example:
-XA_COMM:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
+    XA_COMM:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
 Versions:
 v9 - introduced
-XA_END
+
+**XA_END**  
 Description:	XA_END occurs when an xa_end operation is processed
 Format: XID(<XA distributed Tx id>):<XA flags>:<XA error code>
 Timestamp:	Yes
 Example:
-XA_END:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
+    XA_END:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
 Versions:
 v9 - introduced
 
-XA_PREP
+**XA_PREP**  
 Description:	XA_PREP occurs when an xa_prepare operation is processed
 Format: XID(<XA distributed Tx id>):<XA flags>:<XA error code>
 Timestamp:	Yes
 Example:
-XA_PREP:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
+    XA_PREP:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
 Versions:
 v9 - introduced
 
-XA_RBCK
+**XA_RBCK**  
 Description:	XA_RBCK occurs when an xa_rollback operation is processed
 Format: XID(<XA distributed Tx id>):<XA flags>:<XA error code>
 Timestamp:	Yes
 Example:
-XA_RBCK:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
+    XA_RBCK:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
 Versions:
 v9 - introduced
 
-XA_STRT
+**XA_STRT**  
 Description:	XA_STRT occurs when an xa_start operation is processed
 Format: XID(<XA distributed Tx id>):<XA flags>:<XA error code>
 Timestamp:	Yes
 Example:
-XA_STRT:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
+    XA_STRT:1288960834/770705000:XID(00000001:4:4:01020304:04030201:XA):00000000:0
+
 Versions:
 v9 - introduced
-XA_UNKNOWN
+
+**XA_UNKNOWN**  
 Description:	XA_UNKNOWN is the default used when an XA operation is being traced but the internal indicator of the operation is not recognised. It shouldn't normally be seen and may indicate a bug or a diag version of SC930.
 Format: QM-<xa operation number>:XID(<XA distributed Tx id>):<XA flags>:<XA error code>
 Timestamp:	Yes
 Versions:
 v9 - introduced
-[edit]
-Changes By Version
 
-[edit]
-Version 1
+## Changes By Version
+
+
+### Version 1
 This was the initial numbered version. The following record types were implemented:
-ABORT	ABSAVE	ADD-CURSORID
-AUTOCOMMIT	BGNTRANS	CLOSE
-COMMIT	DDLCONCUR	DELETE CURSOR
-ENDTRANS	EXECUTE	EXECUTE PROCEDURE
-FETCH	PARM	PARMEXEC
-QUEL	QUERY	RLSAVE
-ROLLBACK	SECURE	SESSION BEGINS
-SVEPOINT
+	ABORT		ABSAVE	ADD-CURSORID
+	AUTOCOMMIT	BGNTRANS	CLOSE
+	COMMIT		DDLCONCUR	DELETE CURSOR
+	ENDTRANS	EXECUTE	EXECUTE PROCEDURE
+	FETCH		PARM	PARMEXEC
+	QUEL		QUERY	RLSAVE
+	ROLLBACK	SECURE	SESSION BEGINS
+	SVEPOINT
 Initial bug 120571, 'master bug' 122137 - all SC930 changes are linked to this bug.
-[edit]
-Version 2
-REQUEL & REQUERY added - when a DBproc or repeated query is re-parsed.
-Fix to PARM/PARMEXEC when displaying ingres date values. (bug 122172)
-[edit]
-Version 3
-Add (<role name>)(<group name>) to SESSION BEGINS
-Add QEP (SIR 122509)
-[edit]
-Version 4
-TDESC & COL added (SIR 122725)
-UNKNOWN - added (SIR 122725)
-QUERY became QRY (SIR 122725)
-PARM, PARMEXEC, QEP no longer have timestamps (SIR 122725)
-[edit]
-Version 5
-For QUEL, QRY, REQUEL and REQUERY replace delimiter between timestamp and query text with '?'. This allows general purpose lexers to tokenise the remaining text as query text.
-[edit]
-Version 6
-Added DBMS server class to '"SESSION BEGINS"' record (SIR 123293)
-[edit]
-Version 7
-Fixed output of BYTE and BYTE VARYING values for PARM/PARMEXEC. Previously these were printed as if an ordinary string, which could cause problems with non-printing characters. 0 would terminate the string. Also added length to PARM for BYTE and BYTE VARYING. (SIR 124161)
-[edit]
-Version 8
-Added EQY 'end-query' record (SIR 124346)
-QEP output is now in the "SET QEP SEGMENTED" style by default (SIR 124345)
-[edit]
-Version 9
-Added XA_COMM, XA_END, XA_PREP, XA_RBCK, XA_STRT and XA_UNKNOWN (bug 124654)
-Changed SECURE to PREPCOMMIT and added high and low xid (bug 124687)
-Added database name and high and low xid to SESSION BEGINS (bug 124687)
-[edit]
-Version 10
-Removed ROWCOUNT= for CLOSE and FETCH as it's misleading and redundant - it's not a count of rows and the true rowcount is available in the EQY record. (SIR 124943)
-Added QCLOSE and QFETCH for cursor operations done via QUEL. CLOSE and FETCH which used to be both are now just SQL. (SIR 124943)
-[edit]
-Version 11
-Added LOB locator support. (SIR 125454)
-[edit]
-Version 12
-Added vectorwise query support, record type IVW. (SIR 122137)
-[edit]
-Version 13
-Added SESSION ENDS record type (SIR 128503)
-[edit]
-Version 14
-Added username and database to SESSION ENDS record (SIR 128707)
-[edit]
-Version 15
-Added length and precision-scale to datatype values (SIR 128927)
-Made long types consistent with equivalent non-long type (SIR 128928)
-Added SET QEP CONCISE/SC930 2 4 (SIR 128954)
-[edit]
-Version 16
-Added CQEP record format for SC930 2 4 (SIR 129115)
-[edit]
-Version 17
-Added cpu, bior, biow and lockwait to EQY record (SIR 129469)
-[edit]
-Version 18
-Added installation wide, unique session IDs to SESSION BEGINS records. NOTE: in Ingres 10.2 and below this functionality is not supported. A zero value will be generated in place of the unique session ID.
-[edit]
-Version 19
-Added TXstate to end of EQY records (SIR 130518)
-[edit]
-Version 20
-This is the first version implemented by the new SET SERVER_TRACE / SET SESSION_TRACE commands, which supersede trace point SC930.
-Trace start and end is now always indicated by a BEGINS / ENDS record. New TRACE BEGINS/TRACE ENDS/ALTER-TRACE records are used to show trace on/off by command.
-The version is now part of a (VER=nnn) element in the SESSION BEGINS, TRACE BEGINS, or ALTER-TRACE records.
-New NOTE: lines are used for informational annotations such as errors seen by the trace facility.
-X100 profiles can now be traced; the profile is enclosed in X100PROFILE:Begin and X100PROFILE:End records.
-The X100 algebra output tag has been changed to X100Q (it used to be IVW).
-The trace output filename now has the form: qtrace_dbname_ppp_hhhhh.log where dbname is the database name, ppp is the DBMS server process ID, and hhhhh is a hex number that distinguishes the session from all other active sessions.
+
+### Version 2
+* REQUEL & REQUERY added - when a DBproc or repeated query is re-parsed.
+* Fix to PARM/PARMEXEC when displaying ingres date values. (bug 122172)
+
+### Version 3
+* Add (<role name>)(<group name>) to SESSION BEGINS
+* Add QEP (SIR 122509)
+
+### Version 4
+* TDESC & COL added (SIR 122725)
+* UNKNOWN - added (SIR 122725)
+* QUERY became QRY (SIR 122725)
+* PARM, PARMEXEC, QEP no longer have timestamps (SIR 122725)
+
+### Version 5
+* For QUEL, QRY, REQUEL and REQUERY replace delimiter between timestamp and query text with '?'. This allows general purpose lexers to tokenise the remaining text as query text.
+
+### Version 6
+* Added DBMS server class to '"SESSION BEGINS"' record (SIR 123293)
+
+### Version 7
+* Fixed output of BYTE and BYTE VARYING values for PARM/PARMEXEC. Previously these were printed as if an ordinary string, which could cause problems with non-printing characters. 0 would terminate the string. Also added length to PARM for BYTE and BYTE VARYING. (SIR 124161)
+
+### Version 8
+* Added EQY 'end-query' record (SIR 124346)
+* QEP output is now in the "SET QEP SEGMENTED" style by default (SIR 124345)
+
+### Version 9
+* Added XA_COMM, XA_END, XA_PREP, XA_RBCK, XA_STRT and XA_UNKNOWN (bug 124654)
+* Changed SECURE to PREPCOMMIT and added high and low xid (bug 124687)
+* Added database name and high and low xid to SESSION BEGINS (bug 124687)
+
+### Version 10
+* Removed ROWCOUNT= for CLOSE and FETCH as it's misleading and redundant - it's not a count of rows and the true rowcount is available in the EQY record. (SIR 124943)
+* Added QCLOSE and QFETCH for cursor operations done via QUEL. CLOSE and FETCH which used to be both are now just SQL. (SIR 124943)
+
+### Version 11
+* Added LOB locator support. (SIR 125454)
+
+### Version 12
+* Added vectorwise query support, record type IVW. (SIR 122137)
+
+### Version 13
+* Added SESSION ENDS record type (SIR 128503)
+
+### Version 14
+* Added username and database to SESSION ENDS record (SIR 128707)
+
+### Version 15
+* Added length and precision-scale to datatype values (SIR 128927)
+* Made long types consistent with equivalent non-long type (SIR 128928)
+* Added SET QEP CONCISE/SC930 2 4 (SIR 128954)
+
+### Version 16
+* Added CQEP record format for SC930 2 4 (SIR 129115)
+
+### Version 17
+* Added cpu, bior, biow and lockwait to EQY record (SIR 129469)
+
+### Version 18
+* Added installation wide, unique session IDs to SESSION BEGINS records. NOTE: in Ingres 10.2 and below this functionality is not supported. A zero value will be generated in place of the unique session ID.
+
+### Version 19
+* Added TXstate to end of EQY records (SIR 130518)
+
+### Version 20
+* This is the first version implemented by the new SET SERVER_TRACE / SET SESSION_TRACE commands, which supersede trace point SC930.
+* Trace start and end is now always indicated by a BEGINS / ENDS record. New TRACE BEGINS/TRACE ENDS/ALTER-TRACE records are used to show trace on/off by command.
+* The version is now part of a (VER=nnn) element in the SESSION BEGINS, TRACE BEGINS, or ALTER-TRACE records.
+* New NOTE: lines are used for informational annotations such as errors seen by the trace facility.
+* X100 profiles can now be traced; the profile is enclosed in X100PROFILE:Begin and X100PROFILE:End records.
+* The X100 algebra output tag has been changed to X100Q (it used to be IVW).
+* The trace output filename now has the form: qtrace_dbname_ppp_hhhhh.log where dbname is the database name, ppp is the DBMS server process ID, and hhhhh is a hex number that distinguishes the session from all other active sessions.
