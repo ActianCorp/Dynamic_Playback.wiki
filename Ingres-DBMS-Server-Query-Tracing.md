@@ -211,7 +211,7 @@ A very quick test is to try SET TRACE POINT SC930 in an sql session. If you see 
 SCF trace points have a "help" trace point, SC1000. If you issue SET TRACE POINT SC1000 it will list the SCxxx trace points. For SC930 it will also list the options with the different parameters. So if, for example, it shows SC930 but not SC930 2 then you can see that QEP tracing has not been implemented in your version.
 
 ### Check Output Version
-Features which cause a change in the output format cause the format version to be increased. This is the first number in brackets in the SESSION BEGINS record. Check against SC930 Output Format to see which features are available for that version.
+Features which cause a change in the output format cause the format version to be increased. This is the first number in brackets in the SESSION BEGINS record. Check against [SC930 Output Format ](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing) to see which features are available for that version.
 
 ### SIR/BUG List
 The following is a list of SIR/BUG numbers relating to SC930. Check the patch notes for your patch for these bugs.
@@ -429,7 +429,7 @@ WARNING: this list of bugs was correct at time of writing and efforts will be ma
 
 Wiki page for the Dynamic Playback tool [Dynamic_Playback](https://github.com/ActianCorp/Dynamic_Playback/wiki/Dynamic-Playback-set-up-and-usage-page).
 
-Output Format (including history) SC930 Output Format.
+Output Format (including history) [SC930 Format](https://github.com/ActianCorp/Dynamic_Playback/wiki/SC930-Output-Page).
 A program to convert output files to a more readable format SC930_Human_Readable_Format.
 A script to find long-running queries SC930_Long-Running_Queries
 A python program to find long-running queries SC930_LRQ
