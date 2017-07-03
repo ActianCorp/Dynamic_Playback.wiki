@@ -358,10 +358,10 @@ Format:	<parm datatype>,<length>,<precision-scale value>:<parmno>=<value>
 Timestamp: NO  
 Examples:
 
-    PARM:30,4,0:0=1                                  
-    PARM:3,12,0:1=(DATETIME) 2009/11/10 14:44:0.0 (0) 
-    PARM:-21,11,0:2='Some text'
-    PARM:10,6,2562:3=10.23
+    PARM:30,4,0:0=1                                    
+    PARM:3,12,0:1=(DATETIME) 2009/11/10 14:44:0.0 (0)  
+    PARM:-21,11,0:2='Some text'  
+    PARM:10,6,2562:3=10.23  
 
 Versions:
 * v1 - introduced
