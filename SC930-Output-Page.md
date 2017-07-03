@@ -253,96 +253,123 @@ Example:
 Versions:
 v1 - introduced
 
-DELETE CURSOR
+**DELETE CURSOR**  
 Description:	DELETE CURSOR occurs when the SQL statement DELETE FROM table WHERE CURRENT OF cursor is issued.
 Format:	(ID=<id1>/<id2>)(<cursorname>)
 Timestamp:	Yes
 Example:
-DELETE CURSOR:1285161693/892220000:(ID=303/1)(pm_cursor_static )
+
+    DELETE CURSOR:1285161693/892220000:(ID=303/1)(pm_cursor_static )
+
 Versions:
 v1 - introduced
-ENDTRANS
+
+**ENDTRANS**  
 Description:	ENDTRANS occurs when the deprecated SQL statement END TRANSACTION has been issued.
 Format:	ENDTRANS has no record-specific information
 Timestamp:	Yes
 Example:
-ENDTRANS:1247473672/127000003:
+
+    ENDTRANS:1247473672/127000003:
+
 Versions:
 v1 - introduced
-EQY
+
+**EQY**  
 Description:	EQY occurs when the DBMS passes control back to the front-end program. Colloquially it is an "End-Query" record but whether this is a helpful description depends on how one defines the scope of a query. A typical cursor operation will have ADD-CURSORID, FETCH and CLOSE records and each will have a corresponding EQY record.
 Format:	rowcount:error:cpu:(dior:diow):lock_wait:TXstate
 The rowcount is the number of rows affected by the query. In cases where there is no change in rows per se, e.g. COMMIT, this will be -1. In cases of multiple errors the last one will be reported. cpu is the cpu used by the session in milliseconds, dior & diow are the time spent doing disk IO used for read and write respectively. lock_wait is the time spent waiting on locks in milliseconds. cpu if it cannot be measured may appear as -1. The TXstate shows whether we are "In a TX" (1) or "Not in TX" (0).
 Timestamp:	Yes
 Example:
-EQY:1427294893/826877714:42::0:(130:4):0:1          
+
+    EQY:1427294893/826877714:42::0:(130:4):0:1          
+
 query completed successfully and affected 42 rows, no errors occurred, ~0ms cpu time was used, 130 dior and 4diow was used and 0ms time spent waiting on locks and we are in a transaction.
-EQY:1427294893/828212058:-1::-1:(130:4):0:0	       
+
+    EQY:1427294893/828212058:-1::-1:(130:4):0:0	       
+
 query completed successfully and is not in a transaction
-EQY:1285145548/992479000:-1:E_US07D9:-1:(130:4):0:0   
+
+    EQY:1285145548/992479000:-1:E_US07D9:-1:(130:4):0:0   
+
 query returned error E_US07D9 and is not in a transaction
 Versions:
 v8 - introduced
 v17 - cpu, dior, diow and lock_wait added.
 v19 - Transaction State (In TX = 1, Not in TX = 0)
-EXECUTE
+
+**EXECUTE**  
 Description:	EXECUTE occurs when a prepared statement is executed.
 Format:	(ID=<id1>/<id2>)(<prepared statement name>)
 Timestamp:	Yes
 Example:
-EXECUTE:1284742157/818910000:(ID=18/1)(ducommon4  )
+
+    EXECUTE:1284742157/818910000:(ID=18/1)(ducommon4  )
+
 Versions:
 v1 - introduced
-EXECUTE PROCEDURE
+
+**EXECUTE PROCEDURE**  
 Description:	EXECUTE PROCEDURE occurs when a database procedure is executed.
 Format:	(ID=<id1>/<id2>)(<procedure name>)
 Timestamp:	Yes
 Example:
-EXECUTE PROCEDURE:1284998438/221201000:(ID=0/0)(b120620_2p)
+
+    EXECUTE PROCEDURE:1284998438/221201000:(ID=0/0)(b120620_2p)
+
 Versions:
 v1 - introduced
-FETCH
+
+**FETCH**  
 Description:	FETCH occurs when a cursor fetch is performed via SQL i.e. EXEC SQL FETCH
 Format:	(ID=<id1>/<id2>)
 Timestamp:	Yes
 Example:
-FETCH:1282829760/723787000:(ID=67/12)
+
+    FETCH:1282829760/723787000:(ID=67/12)
+
 Versions:
 v1 - introduced
 v10 - removed misleading ROWCOUNT=xx as it's not actually a rowcount and the real rowcount is available in the EQY record. Also this record now only applies to SQL, for QUEL see QFETCH
-IVW
+
+**IVW**  
 Description:	IVW shows the Vectorwise algebra for the query. That is it shows the query in the form the Vectorwise engine understands.
 Format:	<Vectorwise algebra>
 Timestamp: Yes
 Example:
-IVW:1312463366/410004000:Window (Project (As (Aggr (Select (Select (MScan ( _tts = '_tts', [ '_rnum',
- '_cts'] ) [ 'est_card' = '10' ] , >=(_tts._rnum, sint('4'))) , <=(_tts._rnum, sint('8')))  [ 'est_card' = 
-'1' ] , [_tts._cts] , [_col2_2 = min(_tts._rnum)] , 200), __VT_1_0_2_1), [_cts_1 = __VT_1_0_2_1._cts,
-__VT_1_0_2_1._col2_2] ), [0, 10]) 
+
+    IVW:1312463366/410004000:Window (Project (As (Aggr (Select (Select (MScan ( _tts = '_tts', [ '_rnum',
+     '_cts'] ) [ 'est_card' = '10' ] , >=(_tts._rnum, sint('4'))) , <=(_tts._rnum, sint('8')))  [ 'est_card' = 
+    '1' ] , [_tts._cts] , [_col2_2 = min(_tts._rnum)] , 200), __VT_1_0_2_1), [_cts_1 = __VT_1_0_2_1._cts,
+    __VT_1_0_2_1._col2_2] ), [0, 10]) 
+
 Versions:
 v12 - introduced
 
-PARM
+**PARM**  
 Description:	PARM describes the parameters to a query. These are the values represented by ~V in the query text
 Format:	<parm datatype>,<length>,<precision-scale value>:<parmno>=<value>
-parameters are numbered from 0
-Datatypes are the internal numeric ids
-length is the internal length not the declared length, e.g. in the case of VARCHAR it would be the value length+2
-precision-scale, in the case of DECIMAL values is the encoded value that represents both precision and scale. This is a two byte value where the high-order byte represents precision and the low-order one is the scale. The macros DB_P_DECODE_MACRO and DB_S_DECODE_MACRO may be used to decode the precision and scale respectively. These are defined in $II_SYSTEM/ingres/files/iiadd.h
-where length/precision-scale are not relevant to the datatype they will appear as 0.
+* parameters are numbered from 0
+* Datatypes are the internal numeric ids
+* length is the internal length not the declared length, e.g. in the case of VARCHAR it would be the value length+2
+* precision-scale, in the case of DECIMAL values is the encoded value that represents both precision and scale. This is a two byte value where the high-order byte represents precision and the low-order one is the scale. The macros DB_P_DECODE_MACRO and DB_S_DECODE_MACRO may be used to decode the precision and scale respectively. These are defined in $II_SYSTEM/ingres/files/iiadd.h
+* where length/precision-scale are not relevant to the datatype they will appear as 0.
 See Datatypes section for information on how the parameter values are formatted
 Timestamp:	NO
 Examples:
-PARM:30,4,0:0=1                                  
-PARM:3,12,0:1=(DATETIME) 2009/11/10 14:44:0.0 (0) 
-PARM:-21,11,0:2='Some text'
-PARM:10,6,2562:3=10.23
+
+    PARM:30,4,0:0=1                                  
+    PARM:3,12,0:1=(DATETIME) 2009/11/10 14:44:0.0 (0) 
+    PARM:-21,11,0:2='Some text'
+    PARM:10,6,2562:3=10.23
+
 Versions:
 v1 - introduced
 v2 - fixes to ingresdate format output
 v4 - removed timestamp
 v7 - added length for format type of BYTE and VARYING BYTE
 v15 - added length and precision-scale.
+
 PARMEXEC
 Description:	PARMEXEC describes the parameters to a database procedure.
 Format:	<parm datatype>,<length>,<precision-scale>:<parmno>(parm name)=<value>
