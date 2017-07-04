@@ -3,22 +3,21 @@ This document describes the DBMS Server Query Tracing facility which is implemen
 
 ### Contents
 1. [Introduction](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#introduction)
-2. [How to Enable Query Tracing](https://github.com.ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#How)  
-2.1 [II_SC930_LOC](https://github.com.ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#II_SC930_LOC)  
-2.2 SET TRACE RECORD  
-2.3 Enabling Tracing Itself  
-2.4 Disabling Tracing  
-3. Output Files  
-3.1 Sample Output  
-4. Error Reporting and Other Considerations  
-5. Security Implications  
-6. How to Tell If SC930 is Available  
-6.1 Quick Test 1: Try the Trace Point!  
-6.2 Quick Test 2: SC1000  
-6.3 Check Output Version  
-6.4 SIR/BUG List  
-7. Other SC930 Wiki Pages  
-8. Old Documents  
+2. [How to Enable Query Tracing](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#how-to-enable-query-tracing)  
+2.1 [II_SC930_LOC](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#II_SC930_LOC)  
+2.2 [SET TRACE RECORD](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#SET-TRACE-RECORD)  
+2.3 [Enabling Tracing Itself](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Enabling-Tracing-Itself)  
+2.4 [Disabling Tracing](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Disabling-Tracing)  
+3. [Output Files](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Output-Files)  
+3.1 [Sample Output](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Sample-Output)  
+4. [Error Reporting and Other Considerations](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Error-Reporting-and-Other-Considerations)  
+5. [Security Implications](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Security-Implications)  
+6. [How to Tell If SC930 is Available](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#How-to-Tell-If-SC930-is-Available)  
+6.1 [Quick Test 1: Try the Trace Point!](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Quick-Test-1)  
+6.2 [Quick Test 2: SC1000](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Quick-Test-2)  
+6.3 [Check Output Version](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Check-Output-Version)  
+7. [Other SC930 Wiki Pages](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Other-SC930-Wiki-Pages)  
+8. [Old Documents](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Old-Documents)  
 
 ### Introduction
 
