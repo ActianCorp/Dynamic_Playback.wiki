@@ -48,85 +48,85 @@ or
 
 PARM and PARMEXEC record types give values relating to specific datatypes. In most cases the representation is straightforward. Here are the formats listed with examples. The datatype ids given can be positive or negative. When negative the datatype will allow NULLs, when positive they will not. e.g. -3 is the equivalent of INGRESDATE WITH NULL
 
-    Datatype				Id	Format			Example
-    Integer				30	nnn			123
-    Float				31	ffff.fff		123456789.123456789
-    Boolean				38	TRUE/FALSE		TRUE
-    MONEY				5	nnn.nn			1001.99
-    Decimal				10	nnnn.nnn		101.101
-    Char				20	'<string value>'	'Some text'
-    Varchar				21	as above		as above
-    C					32	as above		as above
-    Text				37	as above		as above
-    Ingres Date				3	Ingredate can hold different types of value - absolute dates, absolute date with time and intervals.	
+    Datatype                             Id	Format			Example
+    Integer                              30	nnn			123
+    Float                                31	ffff.fff		123456789.123456789
+    Boolean                              38	TRUE/FALSE		TRUE
+    MONEY                                5	nnn.nn			1001.99
+    Decimal                              10	nnnn.nnn		101.101
+    Char                                 20	'<string value>'	'Some text'
+    Varchar                              21	as above		as above
+    C                                    32	as above		as above
+    Text                                 37	as above		as above
+    Ingres Date                          3	Ingredate can hold different types of value - absolute dates, absolute date with time and intervals.	
         (DATETIME) CCYY/MM/DD HH:MM:SS.nnn (<GMT offset in secs>)	(DATETIME) 2009/7/13 8:27:49.0 (-7200)
         (DATE) CCYY/MM/DD 0:0:0.0 (<GMT offset in secs>)		(DATE) 2009/7/13 0:0:0.0 (3600)
         (INTERVAL) YY/MM/DD HH:MM:SS.nnn				(INTERVAL) 10/0/0 0:0:0.0
-    ANSI Date				4	CCYY/MM/DD		2009/7/13
-    Time With Timezone			7	SSS,NNN +/- TZOFF	50400,0 +/- -3600 (which is 13:00:00.0-1:00)
+    ANSI Date                            4	CCYY/MM/DD		2009/7/13
+    Time With Timezone                   7	SSS,NNN +/- TZOFF	50400,0 +/- -3600 (which is 13:00:00.0-1:00)
     where SSS is seconds since 00:00:00,NNN is nano-seconds and TZOFF is timezone offset in seconds	
-    Time Without Timezone		6	as above	 	as above
+    Time Without Timezone                6	as above	 	as above
 	(see note below about timezone offsets)
-    Time With Local Timezone		8	as above		as above
+    Time With Local Timezone             8	as above		as above
 	(see note below about timezone offsets)
-    Timestamp With Timezone		18	CCYY/MM/DD SSS NNN (TZOFF)	2009/11/10 50400 0 (-3600) (which 2009-11-10 13:00:00.0-1:00)
-    Timestamp Without Timezone		9	as above		as above
+    Timestamp With Timezone              18	CCYY/MM/DD SSS NNN (TZOFF)	2009/11/10 50400 0 (-3600) (which 2009-11-10 13:00:00.0-1:00)
+    Timestamp Without Timezone           9	as above		as above
 	(see note below about timezone offsets)
-    Timestamp With Local Timezone	19	as above		as above
+    Timestamp With Local Timezone        19	as above		as above
 	(see note below about timezone offsets)
-    Interval year to month		33	YY MM			123 4
-    Interval day to second		34	DD SSS NNN		7 50400 0
-    Byte				23	length:XX XX XX XX...	10:00 11 22 33 44 55 66 77 88 99 (i.e. 0x00112233445566778899)
+    Interval year to month               33	YY MM			123 4
+    Interval day to second               34	DD SSS NNN		7 50400 0
+    Byte                                 23	length:XX XX XX XX...	10:00 11 22 33 44 55 66 77 88 99 (i.e. 0x00112233445566778899)
     where XX are byte values in hex	
-    Byte Varying			24	as above		as above
-    nchar				26	xxxx xxxx xxxx ...	
+    Byte Varying                         24	as above		as above
+    nchar                                26	xxxx xxxx xxxx ...	
     where xxxx is two bytes in hex.	
-    nvarchar				27	as above		as above
-    long varchar			22	(length1/length2):'<value as string>'	
+    nvarchar                             27	as above		as above
+    long varchar                         22	(length1/length2):'<value as string>'	
     where length1 and length2 are the high-order, low-order parts of an overall length. NB this representation can be problematic depending on the content of the data.	
-    long nvarchar			28	(length1/length2):XXXX XXXX XXXX	(0/32014):0048 0065 006c 006c 006f 0020...
+    long nvarchar                        28	(length1/length2):XXXX XXXX XXXX	(0/32014):0048 0065 006c 006c 006f 0020...
     where length1 and length2 are the high-order, low-order parts of an overall length.	
-    long byte				25	(length1/length2):XX XX XX	(0/32014):00 48 00 65 00 6c 00 6c 00 6f 00 20...
-    long nvarchar locator		29	locator id		12345678
+    long byte                            25	(length1/length2):XX XX XX	(0/32014):00 48 00 65 00 6c 00 6c 00 6f 00 20...
+    long nvarchar locator                29	locator id		12345678
     where locator id is a reference used by JDBC or OpenAPI programs to handle long datatypes. Locator ids are not usually meaningful by themselves.	
-    long byte locator			35	as above		as above
-    long varchar locator		36	as above		as above
-    Spatial				56	"as long byte"		"as long byte"
-    Point				57	"as above"		"as above"
-    MultiPoint				58	"as above"		"as above"
-    Linestring				59	"as above"		"as above"
-    MultiLinestring			61	"as above"		"as above"
-    Polygon				62	"as above"		"as above"
-    MultiPolygon			63	"as above"		"as above"
-    GeometryCollection			65	"as above"		"as above"
-    Curve				68	"as above"		"as above"
-    Surface				69	"as above"		"as above"
-    Polyhedral Surface			70	"as above"		"as above"
-    Geometry (with Z co-ord)		71	"as above"		"as above"
-    Point (with Z co-ord)		72	"as above"		"as above"
-    Linestring (with Z co-ord)		73	"as above"		"as above"
-    Polygon (with Z co-ord)		74	"as above"		"as above"
-    MultiPoint (with Z co-ord)		75	"as above"		"as above"
-    MultiLinestring (with Z co-ord)	76	"as above"		"as above"
-    MultiPolygon (with Z co-ord)	77	"as above"		"as above"
-    GeometryCollection (with Z co-ord)	78	"as above"		"as above"
-    Curve (with Z co-ord)		79	"as above"		"as above"
-    Surface (with Z co-ord)		80	"as above"		"as above"
-    Polyhedral Surface (with Z co-ord)	81	"as above"		"as above"
-    Geometry (with measure)		82	"as above"		"as above"
-    Point (with measure)		83	"as above"		"as above"
-    Linestring (with measure)		84	"as above"		"as above"
-    Polygon (with measure)		85	"as above"		"as above"
-    MultiPoint (with measure)		86	"as above"		"as above"
-    MultiLinestring (with measure)	87	"as above"		"as above"
-    MultiPolygon (with measure)		88	"as above"		"as above"
-    GeometryCollection (with measure)	89	"as above"		"as above"
-    Curve (with measure)		90	"as above"		"as above"
-    Surface (with measure)		91	"as above"		"as above"
-    Polyhedral Surface (with measure)	92	"as above"		"as above"
-    Geometry (with Z co-ord & measure)	93	"as above"		"as above"
-    Point (with Z co-ord & measure)	94	"as above"		"as above"
-    Linestring (with Z co-ord & measure)95	"as above"		"as above"
+    long byte locator                    35	as above		as above
+    long varchar locator                 36	as above		as above
+    Spatial                              56	"as long byte"		"as long byte"
+    Point                                57	"as above"		"as above"
+    MultiPoint                           58	"as above"		"as above"
+    Linestring                           59	"as above"		"as above"
+    MultiLinestring                      61	"as above"		"as above"
+    Polygon                              62	"as above"		"as above"
+    MultiPolygon                         63	"as above"		"as above"
+    GeometryCollection                   65	"as above"		"as above"
+    Curve                                68	"as above"		"as above"
+    Surface                              69	"as above"		"as above"
+    Polyhedral Surface                   70	"as above"		"as above"
+    Geometry (with Z co-ord)             71	"as above"		"as above"
+    Point (with Z co-ord)                72	"as above"		"as above"
+    Linestring (with Z co-ord)           73	"as above"		"as above"
+    Polygon (with Z co-ord)              74	"as above"		"as above"
+    MultiPoint (with Z co-ord)           75	"as above"		"as above"
+    MultiLinestring (with Z co-ord)      76	"as above"		"as above"
+    MultiPolygon (with Z co-ord)         77	"as above"		"as above"
+    GeometryCollection (with Z co-ord)   78	"as above"		"as above"
+    Curve (with Z co-ord)                79	"as above"		"as above"
+    Surface (with Z co-ord)              80	"as above"		"as above"
+    Polyhedral Surface (with Z co-ord)   81	"as above"		"as above"
+    Geometry (with measure)              82	"as above"		"as above"
+    Point (with measure)                 83	"as above"		"as above"
+    Linestring (with measure)            84	"as above"		"as above"
+    Polygon (with measure)               85	"as above"		"as above"
+    MultiPoint (with measure)            86	"as above"		"as above"
+    MultiLinestring (with measure)       87	"as above"		"as above"
+    MultiPolygon (with measure)          88	"as above"		"as above"
+    GeometryCollection (with measure)    89	"as above"		"as above"
+    Curve (with measure)                 90	"as above"		"as above"
+    Surface (with measure)               91	"as above"		"as above"
+    Polyhedral Surface (with measure)    92	"as above"		"as above"
+    Geometry (with Z co-ord & measure)   93	"as above"		"as above"
+    Point (with Z co-ord & measure)      94	"as above"		"as above"
+    Linestring (with Z co-ord & measure) 95	"as above"		"as above"
     unknown		"< unknown type: don't know how to interpret data >"	output when the datatype id not recognised
 
 ### Note about timezone offsets
