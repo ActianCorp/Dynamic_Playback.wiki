@@ -17,7 +17,6 @@ This document describes the DBMS Server Query Tracing facility which is implemen
 6.2 [Quick Test 2: SC1000](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#quick-test-2-sc1000)  
 6.3 [Check Output Version](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#check-output-version)  
 7. [Other SC930 Wiki Pages](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#other-sc930-wiki-pages)  
-8. [Old Documents](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#old-documents)  
 
 ### Introduction
 
