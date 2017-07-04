@@ -3,31 +3,31 @@ Current Version is 20
 This document describes the output format for SC930 DBMS query tracing. SC930 output has a version number which is changed whenever the output format is changed. The version number is the number in brackets on the SESSION BEGINS record.
 
 ## Contents  
-1	General Record Format  
-2	Datatype Values  
-2.1	Note about timezone offsets  
-3	SC930 Record Types  
-4	Changes By Version  
-4.1	Version 1  
-4.2	Version 2  
-4.3	Version 3  
-4.4	Version 4  
-4.5	Version 5  
-4.6	Version 6  
-4.7	Version 7  
-4.8	Version 8  
-4.9	Version 9  
-4.10	Version 10  
-4.11	Version 11  
-4.12	Version 12  
-4.13	Version 13  
-4.14	Version 14  
-4.15	Version 15  
-4.16	Version 16  
-4.17	Version 17  
-4.18	Version 18  
-4.19	Version 19  
-4.20	Version 20  
+1.	General Record Format  
+2.	Datatype Values  
+2.1.	Note about timezone offsets  
+3.	SC930 Record Types  
+4.	Changes By Version  
+4.1.	Version 1  
+4.2.	Version 2  
+4.3.	Version 3  
+4.4.	Version 4  
+4.5.	Version 5  
+4.6.	Version 6  
+4.7.	Version 7  
+4.8.	Version 8  
+4.9.	Version 9  
+4.10.	Version 10  
+4.11.	Version 11  
+4.12.	Version 12  
+4.13.	Version 13  
+4.14.	Version 14  
+4.15.	Version 15  
+4.16.	Version 16  
+4.17.	Version 17  
+4.18.	Version 18  
+4.19.	Version 19  
+4.20.	Version 20  
 
 ## General Record Format
 
