@@ -4,7 +4,7 @@ This document describes the DBMS Server Query Tracing facility which is implemen
 ### Contents
 1. [Introduction](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#introduction)
 2. [How to Enable Query Tracing](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#how-to-enable-query-tracing)  
-2.1 [II_SC930_LOC](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#II_SC930_LOC)  
+2.1 [II_SC930_LOC](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#ii_sc930_loc)  
 2.2 [SET TRACE RECORD](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#SET-TRACE-RECORD)  
 2.3 [Enabling Tracing Itself](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Enabling-Tracing-Itself)  
 2.4 [Disabling Tracing](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#Disabling-Tracing)  
