@@ -2,7 +2,7 @@
 This document describes the DBMS Server Query Tracing facility which is implemented by the SC930 trace point.
 
 ### Contents
-1. 
+1. [Introduction](https://github.com/ActianCorp/Dynamic_Playback/wiki/Ingres-DBMS-Server-Query-Tracing#introduction)
 2. How to Enable Query Tracing  
 2.1 II_SC930_LOC  
 2.2 SET TRACE RECORD  
