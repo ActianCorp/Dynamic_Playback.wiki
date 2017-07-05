@@ -36,7 +36,7 @@ Note: Dynamic Playback is an OpenSource community product and as such is not sup
 You can also ask any questions in the Forum
 
 ### Download Binaries
-Download the latest binaries from [Github](https://github.com/ActianCorp/Dynamic_Playback). 
+Download the latest binaries from [Github](https://github.com/ActianCorp/Dynamic_Playback/binaries). 
 
 If you need binaries for other platforms, please let me know.
 Status
@@ -79,7 +79,7 @@ The features of the current stable version are:
 * Use the Socket Communication feature for a Stats/Progress GUI for Playback?
 
 ### How to install from a binary package
-There is no installation required. Just download the package and unzip it. 
+There is no installation required. Just download the binaries. 
 
 _Note: This may not be readily available and to be safe you are probably better off compiling on your own server, esp. if using an nux other than Linux, as we don’t have all the variations that customers will have. Esp. if you are running older hardware._
 
