@@ -36,7 +36,7 @@ Note: Dynamic Playback is an OpenSource community product and as such is not sup
 You can also ask any questions in the Forum
 
 ### Download Binaries
-Download the latest binaries from [Github](https://github.com/ActianCorp/Dynamic_Playback/binaries). 
+Download the latest binaries from [Github](https://github.com/ActianCorp/Dynamic_Playback/tree/master/binaries). 
 
 If you need binaries for other platforms, please let me know.
 Status
