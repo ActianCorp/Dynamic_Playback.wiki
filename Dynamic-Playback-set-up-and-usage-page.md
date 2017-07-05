@@ -3,19 +3,19 @@
 ## Developed by Actian Services
 
 ### Contents
-* Welcome to the Playback project
-* Playback status
-* What Playback does
-* Contact
-* Download Binaries
-* Status
-* Features
-* Known Issues / gotchas
-* ToDo list (future versions)
-* How to install from a binary package
-* How to install from source
-* Getting started
-* Tested Platforms
+1. Welcome to the Playback project
+2. Playback status
+3. What Playback does
+4. Contact
+5. Download Binaries
+6. Status
+7. Features
+8. Known Issues / gotchas
+9. ToDo list (future versions)
+10. How to install from a binary package
+11. How to install from source
+12. Getting started
+13. Tested Platforms
 
 ### Welcome to the Playback project
 ### Playback status
