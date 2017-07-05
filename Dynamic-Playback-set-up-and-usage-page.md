@@ -27,6 +27,7 @@ It takes the output created by the DBMS Server Query Tracing (SC930) and plays i
 * The statements can be forced to play back in the same order as they were originally recorded.  
 
 It is not guaranteed that the queries will achieve precisely the same results as they did in the original production run, because there may be subtle variations in record locking behaviour when playing back due to hardware or environmental differences. It is recommended not to force the exact order of playback.  
+
 _Note: Dynamic Playback is an OpenSource community product and as such is not supported as part of your Ingres subscription. If you need support for this product then Ingres can provide expert consultants to assist with the product. Please see the 'Contact' section for more information._  
 
 ### Contact
