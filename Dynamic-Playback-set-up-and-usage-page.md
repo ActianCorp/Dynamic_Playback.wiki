@@ -90,10 +90,9 @@ Preprocessing
 ### How to install from source
 
 ### Step 1: Get the code
-Download a source package [here](https://github.com/ActianCorp/Dynamic_Playback).
+Download a source package [here](https://github.com/ActianCorp/Dynamic_Playback). This code has been thoroughly tested and should be stable.
 
-### Step 1a: Get the latest development code
-If you want, you can also get the latest development code from our Subversion repository (should always at least compile, contains the latest bugfixes):
+Alternatively, can also get the latest development code from our Subversion repository (should always at least compile, contains the latest bugfixes) but may not be comprehensively tested:
 svn checkout [http://code.actian.com/apps/playback/main](http://code.actian.com/apps/playback/main)
 
 NOTE: To compile the development version, you will need GNU autoconf to create the configure script:
