@@ -95,8 +95,7 @@ Preprocessing
 ### Step 1: Get the code
 Download a source package [here](https://github.com/ActianCorp/Dynamic_Playback). This code has been thoroughly tested and should be stable.
 
-Alternatively, can also get the latest development code from our Subversion repository (should always at least compile, contains the latest bugfixes) but may not be comprehensively tested:
-svn checkout [http://code.actian.com/apps/playback/main](http://code.actian.com/apps/playback/main)
+_**Note: the following svn link has been moved within the Actian firewall for security and other reasons. I have removed this section but full code is still available as stated above via Github and if you want to make a change or in fact already haveand want to submit the change then please contact me directly.**_
 
 NOTE: To compile the development version, you will need GNU autoconf to create the configure script:
  cd Playback
