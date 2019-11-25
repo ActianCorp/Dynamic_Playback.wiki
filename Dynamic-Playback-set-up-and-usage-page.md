@@ -165,6 +165,8 @@ Here is a list of the command line options:
 * -m Mock mode. This is useful if you want to test the tool and have no session files yet. It will run two concurrent sessions issuing very simple catalog queries. It won't break anything.
 * -R Ignore repeated queries. Repeated queries are treated as ordinary non-repeated ones.
 * -f Turn statistics writing off. The file playbackrun.sh will not be created
+* -S default Stack in KB’s
+* -l Max size of LOB retrieved from DB. A too small value could result in memory issues.
 
 ### Tested Platforms
 ### Preprocessor
