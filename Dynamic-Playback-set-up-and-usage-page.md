@@ -135,10 +135,15 @@ See [DBMS Server Query Tracing](https://github.com/ActianCorp/Dynamic_Playback/w
 
 ### Step 2: Preprocess
 Go to the directory that contains your session files and run the Preprocessor:
+
 Linux
-* mono Preprocess.exe
+
+`mono Preprocess.exe`
+
 Windows
-* Preprocess.exe
+
+`Preprocess.exe`
+
 This will generate one *.psf file per session.
 Preprocessing can be used with the following command line switches:
 * --path=/path/to/sessfiles A switch indicating the path to the session files. It will also be the output path of the *.psf files
@@ -150,7 +155,9 @@ NOTE: Setting aliases for DBIDs is important if you want to play back against mu
 ### Step 3: Playing it back
 Recover database to starting point. Change to the directory that contains the *.psf files. Run the command
 playback <options>. e.g.
-./playback -v -S1024 -l32768 -dmytestdb -umyuser -s50 -t50 > ./playback.log 2>./playback.err
+
+`./playback -v -S1024 -l32768 -dmytestdb -umyuser -s50 -t50 > ./playback.log 2>./playback.err`
+
 Here is a list of the command line options:
 * -o<option> Runmode.
 * -o0 runs the queries as fast as possible (no timings, no delays),
