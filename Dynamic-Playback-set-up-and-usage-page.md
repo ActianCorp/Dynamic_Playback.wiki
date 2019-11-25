@@ -148,8 +148,9 @@ Preprocessing can be used with the following command line switches:
 NOTE: Setting aliases for DBIDs is important if you want to play back against multiple databases. If you don't use this switch you will only be able to play back against one database!
 
 ### Step 3: Playing it back
-Change to the directory that contains the *.psf files. Run the command
-playback <options>
+Recover database to starting point. Change to the directory that contains the *.psf files. Run the command
+playback <options>. e.g.
+./playback -v -S1024 -l32768 -dmytestdb -umyuser -s50 -t50 > ./playback.log 2>./playback.err
 Here is a list of the command line options:
 * -o<option> Runmode.
 * -o0 runs the queries as fast as possible (no timings, no delays),
@@ -167,6 +168,10 @@ Here is a list of the command line options:
 * -f Turn statistics writing off. The file playbackrun.sh will not be created
 * -S default Stack in KB’s
 * -l Max size of LOB retrieved from DB. A too small value could result in memory issues.
+
+Also note you may want to set stack and file limits before starting. e.g.
+	ulimit -n 131072
+	ulimit -s 1048576
 
 ### Tested Platforms
 ### Preprocessor
