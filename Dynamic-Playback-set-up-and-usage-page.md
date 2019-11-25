@@ -177,8 +177,10 @@ Here is a list of the command line options:
 * -l Max size of LOB retrieved from DB. A too small value could result in memory issues.
 
 Also note you may want to set stack and file limits before starting. e.g.
-	ulimit -n 131072
-	ulimit -s 1048576
+
+`ulimit -n 131072`
+
+`ulimit -s 1048576`
 
 ### Tested Platforms
 ### Preprocessor
