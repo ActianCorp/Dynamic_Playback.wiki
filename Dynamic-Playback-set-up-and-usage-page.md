@@ -84,11 +84,15 @@ There is no installation required. Just download the binaries.
 _Note: This may not be readily available and to be safe you are probably better off compiling on your own server, esp. if using an nux other than Linux, as we don’t have all the variations that customers will have. Esp. if you are running older hardware._
 
 The run time requirements are:
+
 Preprocessing
+
 1. Linux: Mono Framework 1.9 or higher
 2. Windows: .NET Framework 2.0
-3. Playback
-4. An Ingres installation set to 32/64 bit running, charset, date format, etc. also need to be set as per the query recording install.
+
+Playback
+
+1. An Ingres installation set to 32/64 bit running, charset, date format, etc. also need to be set as per the query recording install.
 
 ### How to install from source
 
@@ -98,35 +102,45 @@ Download a source package [here](https://github.com/ActianCorp/Dynamic_Playback)
 _**Note: the following svn link has been moved within the Actian firewall for security and other reasons. I have removed this section but full code is still available as stated above via Github and if you want to make a change or in fact already haveand want to submit the change then please contact me directly.**_
 
 NOTE: To compile the development version, you will need GNU autoconf to create the configure script:
+
+``` 
  cd Playback
  autoconf
-The source packages from Github already contain a configure script so this step is not necessary.
+```
+
 
 ### Step 2: Compile and install
 If you want to compile the sources you need to have the following prerequisites:
+
 Preprocessing
 * Mono 2.0 or .NET Framework 2.0
+
 Playback
 * SUS2 Compliant C compiler and libs
 * GNU make or compatible (for Unix)
 * MS Visual C++ 2005 (for Windows)
 * Ingres ESQL/C Preprocessor
+
 To build the package on Linux/Unix
 * Use an account that has an Ingres Environment sourced
-* You can check by typing:
-* ingstatus
-* To build just go to the project's root directory and type
-* make
-* If you only want to create a specific module, type:
-* make playback
-* or
-* make preprocess
-* There are no warnings when compiling on Linux using gcc (tested on Ubuntu 9.04 with gcc 4.3.3). Other compilers might issue warnings that will probably be harmless. 
+* You can check by typing: `ingstatus`
+* To build just go to the project's root directory and type `make`
+* If you only want to create a specific module, type: `make playback` or `make preprocess`
+
+There are no warnings when compiling on Linux using gcc (tested on Ubuntu 9.04 with gcc 4.3.3). Other compilers might issue warnings that will probably be harmless. 
+
 To build on Windows:
 * Playback
-* Use the provided .sln file to build using Visual C++ Express 2008 or higher
+  * Use the provided .sln file to build using Visual C++ Express 2008 or higher
 * Preprocessing
-* Is supported and should build using Visual C# Express 2008 or higher
+  * Is supported and should build using Visual C# Express 2008 or higher
+
+#### Add to PATH
+
+After building you need to extend the PATH to pick up `Preprocess.exe` and `playback`. Do not be tempted to copy/move the executables to somewhere else.
+
+For Preprocess add the absolute path to `Dynamic_Playback-master/playback-2.5.6/main/Preprocess/Preprocess/bin/Debug` to the PATH.
+For playback add he absolute path to `Dynamic_Playback-master/Linux/bin` to the PATH.
 
 ### Getting started
 
@@ -135,12 +149,6 @@ See [DBMS Server Query Tracing](https://github.com/ActianCorp/Dynamic_Playback/w
 
 ### Step 2: Preprocess
 Go to the directory that contains your session files and run the Preprocessor:
-
-Linux
-
-`mono Preprocess.exe`
-
-Windows
 
 `Preprocess.exe`
 
