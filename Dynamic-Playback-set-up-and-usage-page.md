@@ -161,6 +161,7 @@ To build on Windows:
 After building you need to extend the PATH to pick up `Preprocess.exe` and `playback`. Do not be tempted to copy/move the executables to somewhere else.
 
 For Preprocess add the absolute path to `Dynamic_Playback-master/playback-2.5.6/main/Preprocess/Preprocess/bin/Debug` to the PATH.
+
 For playback add he absolute path to `Dynamic_Playback-master/Linux/bin` to the PATH.
 
 ### Getting started
