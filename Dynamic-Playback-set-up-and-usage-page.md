@@ -99,7 +99,28 @@ Playback
 ### Step 1: Get the code
 Download a source package [here](https://github.com/ActianCorp/Dynamic_Playback). This code has been thoroughly tested and should be stable.
 
-_**Note: the following svn link has been moved within the Actian firewall for security and other reasons. I have removed this section but full code is still available as stated above via Github and if you want to make a change or in fact already haveand want to submit the change then please contact me directly.**_
+After downloading you will have a directory call Dynamic_Playback with mukltiple versions of the code.
+
+```
+[Dynamic_Playback] % ls -l
+total 29064
+-rw-r--r--  1 petergale  staff    18046 10 Aug 09:47 LICENSE
+drwxr-xr-x  3 petergale  staff       96 10 Aug 09:47 Linux
+-rw-r--r--  1 petergale  staff      132 10 Aug 09:47 README.md
+-rw-r--r--  1 petergale  staff  1531887 10 Aug 09:47 playback-2.5.1.tgz
+-rw-r--r--  1 petergale  staff  1658434 10 Aug 09:47 playback-2.5.3.tgz
+-rw-r--r--  1 petergale  staff  1700673 10 Aug 09:47 playback-2.5.4.tgz
+-rw-r--r--  1 petergale  staff  3024551 10 Aug 09:47 playback-2.5.5.tgz
+-rw-r--r--  1 petergale  staff  3019593 10 Aug 09:47 playback-2.5.6.tgz
+-rw-r--r--  1 petergale  staff  2254054 10 Aug 09:47 playback-src-2.4.8.zipx
+-rw-r--r--  1 petergale  staff  1654650 10 Aug 09:47 playback-src-2.4.9.tgz
+```
+
+Unzip the latest version, e.g. `tar xvf playback-2.5.6.tgz`, then change to the top level directory before compiling
+
+```
+cd playback-2.5.6/main
+```
 
 NOTE: To compile the development version, you will need GNU autoconf to create the configure script:
 
