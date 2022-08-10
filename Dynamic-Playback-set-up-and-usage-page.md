@@ -99,7 +99,7 @@ Playback
 ### Step 1: Get the code
 Download a source package [here](https://github.com/ActianCorp/Dynamic_Playback). This code has been thoroughly tested and should be stable.
 
-After downloading you will have a directory call Dynamic_Playback with mukltiple versions of the code.
+After downloading you will have a directory called Dynamic_Playback with multiple versions of the code.
 
 ```
 [Dynamic_Playback] % ls -l
